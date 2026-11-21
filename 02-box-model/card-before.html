@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务2 · 盒模型：一个坏掉的信息卡片（修复前）</title>
+<meta name="description" content="用真实可见的 bug 讲盒模型：content/padding/border/margin、标准盒 vs 怪异盒、margin 塌陷。">
+<style>
+  /* ==========================================================
+     这一页故意保留三个「经典盒模型 bug」，看完整页后去打开
+     card-after.html 对比修复结果。
+     ========================================================== */
+
+  :root{
+    --bg:#0a0e15;
+    --line:#233248;
+    --ink:#e8eef7;
+    --muted:#93a4bb;
+    --accent:#4f9cf9;
+    --amber:#f5b642;
+    --red:#ff6b5e;
+    --green:#2fe0c6;
+
+    /* ↓↓↓ 这些值就是「bug 的来源」，修复页会改它们 ↓↓↓ */
+    --card-width: 400px;              /* 本意：卡片宽 400px */
+    --card-pad: 26px;                 /* 内边距 */
+    --card-border: 4px;               /* 边框 */
+    --card-margin-bottom: 26px;       /* 卡片之间的间距 */
+    --title-mb: 22px;                 /* 标题和正文的间距（本意） */
+    --text-mt: 22px;                  /* 正文的 margin-top */
+  }
+
+  *{box-sizing:content-box;}          /* ← bug ①：项目没有统一成 border-box */
+
+  body{
+    margin:0;padding:44px 20px 60px;
+    min-height:100vh;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    font-size:16px;line-height:1.75;
+    color:var(--ink);
+    background:
+      radial-gradient(1000px 520px at 90% -10%, rgba(255,107,94,.10), transparent 60%),
+      radial-gradient(900px 480px at 6% 20%, rgba(79,156,249,.07), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  .crumb{font-size:13px;color:var(--muted);letter-spacing:.02em;}
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px dashed rgba(147,164,187,.4);}
+  .crumb a:hover{color:var(--accent);}
+  .crumb span{opacity:.45;margin:0 6px;}
+
+  .head{margin:18px 0 26px;}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:4px 12px;border-radius:999px;
+    border:1px solid rgba(255,107,94,.45);background:rgba(255,107,94,.1);
+    font-size:12px;letter-spacing:.1em;color:#ffb0a8;
+  }
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);}
+
+  h1{font-size:clamp(26px,3.6vw,38px);margin:12px 0 8px;line-height:1.25;letter-spacing:.01em;}
+  h1 em{font-style:normal;color:var(--red);}
+  .head p{color:var(--muted);max-width:66ch;margin:0;}
+
+  h2{font-size:19px;margin:0 0 6px;}
+  .muted{color:var(--muted);}
+  .small{font-size:13.5px;}
+
+  /* ============ 舞台 ============ */
+  .stage{
+    position:relative;
+    margin:26px 0 30px;
+    padding:30px 26px;
+    border-radius:16px;
+    border:1px dashed rgba(255,107,94,.35);
+    background:
+      repeating-linear-gradient(45deg, rgba(255,107,94,.035) 0 12px, transparent 12px 24px),
+      rgba(12,18,27,.6);
+  }
+  .stage__label{
+    position:absolute;top:-11px;left:20px;
+    padding:1px 10px;border-radius:6px;
+    background:#141d2b;border:1px solid var(--line);
+    font-size:11.5px;letter-spacing:.1em;color:var(--muted);
+  }
+
+  /* 直接父容器：用来暴露「卡片 A 溢出」 */
+  .tray{
+    width:460px;max-width:100%;
+    padding:18px;
+    border:2px dashed rgba(79,156,249,.55);
+    border-radius:12px;
+    background:rgba(79,156,249,.055);
+    position:relative;
+  }
+  .tray::after{
+    content:"父容器：宽 460px（虚线内是可用空间）";
+    display:block;margin-top:10px;
+    font-size:12px;color:#8fb6e6;letter-spacing:.04em;
+  }
+
+  /* ============ 卡片（带 bug） ============ */
+  .card{
+    width:var(--card-width);              /* 400px 的「内容宽」 */
+    padding:var(--card-pad);
+    border:var(--card-border) solid #3b5a82;
+    border-radius:14px;
+    margin-bottom:var(--card-margin-bottom);
+    background:linear-gradient(165deg,#16202e,#121a26 70%);
+    color:var(--ink);
+    position:relative;
+  }
+  /* 卡片的真实占位宽度 = 400 + 26*2 + 4*2 = 460px，刚好把父容器的 460px 塞满 / 超出 */
+
+  .card h3{
+    margin:0 0 var(--title-mb);           /* bug ②：22px 下边距 */
+    font-size:19px;
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    color:#fff;
+  }
+  .card p{
+    margin:0 0 0;                         /* 正文自身 margin-top 通过下面的 reset 去掉了 */
+    color:#c6d4e6;
+    font-size:14.5px;
+  }
+  /* 正文本应紧贴标题下方 22px，但 .card p { margin-top: 0 } 抢先清零 —— 看起来没问题？ */
+  /* 真正出事的组合在下面「嵌套列表」里。 */
+
+  .card .meta{
+    display:flex;gap:8px;flex-wrap:wrap;
+    margin-top:18px;padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.07);
+  }
+  .chip{
+    font-size:12px;padding:3px 10px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.14);color:#a9b8cc;background:rgba(255,255,255,.03);
+  }
+
+  /* 溢出可视标记：卡片右边缘越出父容器会发生什么？ */
+  .tray .card:last-child{margin-bottom:0;}
+
+  /* ============ 嵌套区：margin 塌陷现场 ============ */
+  .nest{
+    margin-top:34px;
+    padding:22px;
+    border-radius:14px;
+    border:1px solid rgba(245,182,66,.4);
+    background:rgba(245,182,66,.045);
+  }
+  .nest h3{margin:0 0 4px;font-size:17px;color:#ffe0a3;}
+  .nest > p{margin:0 0 16px;font-size:13.5px;color:#c4b08a;}
+
+  /* 关键现场：父盒子没有 padding / border，子元素有 margin-top */
+  .panel-collapse{
+    background:#101823;
+    border:1px dashed rgba(245,182,66,.5);
+    /* 注意：这里没有 padding、没有 border —— 正是这样才会塌陷 */
+    position:relative;
+  }
+  .panel-collapse .inner-title{
+    margin:0;
+    margin-top:26px;          /* 本意：子标题离面板顶部 26px */
+    padding:10px 14px;
+    background:rgba(245,182,66,.14);
+    border-radius:8px 8px 0 0;
+    font-size:14px;color:#ffe0a3;
+  }
+  .panel-collapse .inner-body{
+    padding:12px 14px 14px;
+    font-size:13.5px;color:#b9c8dc;
+    background:rgba(255,255,255,.02);
+  }
+
+  /* 标注线 */
+  .mark{
+    display:inline-block;margin-left:8px;
+    font-size:11px;padding:1px 7px;border-radius:5px;
+    background:rgba(255,107,94,.16);color:#ffb0a8;border:1px solid rgba(255,107,94,.3);
+    vertical-align:2px;
+  }
+
+  /* ============ 三个 bug 说明 ============ */
+  .bugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;}
+  @media (max-width:900px){ .bugs{grid-template-columns:1fr;} }
+  .bug{
+    padding:18px;
+    border-radius:13px;
+    border:1px solid rgba(255,107,94,.3);
+    background:linear-gradient(165deg,#20151a,#151016 70%);
+  }
+  .bug__no{font-family:Consolas,monospace;font-size:11px;letter-spacing:.14em;color:#ff9a90;}
+  .bug h4{margin:6px 0 8px;font-size:15px;color:#ffd0cb;}
+  .bug p{margin:0;font-size:13px;line-height:1.75;color:#c9b6b6;}
+  .bug code{font-family:Consolas,monospace;background:rgba(255,107,94,.13);color:#ffc4bd;padding:1px 5px;border-radius:4px;font-size:.92em;}
+
+  /* ============ 尺寸账本 ============ */
+  .ledger{
+    margin-top:26px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:linear-gradient(165deg,#16202e,#121a26 70%);
+    overflow:hidden;
+  }
+  .ledger__head{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:13px 18px;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.02);
+    font-size:13px;color:var(--muted);
+  }
+  .ledger__head b{color:var(--ink);font-size:14px;}
+  table.ledger-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .ledger-table th,.ledger-table td{padding:10px 18px;text-align:left;border-bottom:1px solid #1a2433;vertical-align:top;}
+  .ledger-table th{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase;}
+  .ledger-table tr:last-child td{border-bottom:0;}
+  .ledger-table code{font-family:Consolas,monospace;background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px;color:#a8d3ff;font-size:12.5px;}
+  .ledger-table .sum{color:#ffe0a3;font-weight:700;}
+  .ledger-table .bad{color:#ff9a90;}
+
+  /* ============ 页脚 / 翻页 ============ */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    margin:40px 0 0;padding-top:26px;border-top:1px solid #1a2433;
+  }
+  @media (max-width:640px){ .pager{grid-template-columns:1fr;} }
+  .pager a{
+    display:block;padding:15px 18px;border-radius:12px;text-decoration:none;
+    border:1px solid var(--line);background:#121a26;color:var(--ink);transition:.16s ease;
+  }
+  .pager a:hover{border-color:rgba(79,156,249,.55);background:#162232;}
+  .pager small{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;}
+  .pager b{font-size:15px;}
+  .pager .next{text-align:right;}
+  .pager .go{border-color:rgba(47,224,198,.45);background:rgba(47,224,198,.06);}
+  .pager .go:hover{border-color:var(--green);background:rgba(47,224,198,.12);}
+
+  .foot{margin:28px auto 0;padding-top:20px;border-top:1px solid #141d29;color:#657792;font-size:12.5px;line-height:1.9;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="crumb">
+    <a href="../README.md">week2-training</a><span>/</span>
+    <a href="../01-css-basics/index.html">任务1</a><span>/</span>
+    <a href="card-after.html">任务2</a><span>/</span>
+    <span>修复前</span>
+  </nav>
+
+  <header class="head">
+    <span class="status">DEMO · BEFORE · 带 bug 的版本</span>
+    <h1>这个卡片，一眼看上去还行，<em>其实已经坏了</em></h1>
+    <p>
+      页面里埋了三个真实存在的盒模型问题。现在先别急着看答案——往下滑完，
+      在浏览器里按 <strong>F12</strong> 打开 DevTools，自己找一找它们分别在哪。
+    </p>
+  </header>
+
+  <section class="stage" aria-label="问题卡片演示区域">
+    <div class="stage__label">STAGE · 460px 宽的容器里放了一张「400px」的卡片</div>
+
+    <div class="tray">
+      <!-- ============ 卡片 ============ -->
+      <article class="card">
+        <h3>个人信息卡片 <span class="mark">bug ① 宽度溢出</span></h3>
+        <p>我是唐泽鹏，2026 级软件工程专业。喜欢汽车、代码，以及把乱七八糟的页面收拾干净。</p>
+        <div class="meta">
+          <span class="chip">湖南</span>
+          <span class="chip">18 岁</span>
+          <span class="chip">软件工程</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ margin 塌陷现场 ============ -->
+    <div class="nest">
+      <h3>嵌套区块：子元素的外边距「跑」到父元素外面了 <span class="mark">bug ② margin 塌陷</span></h3>
+      <p>
+        下面这个面板（虚线框）自己没有 padding、没有 border，内部标题设置了
+        <code style="font-family:Consolas,monospace;">margin-top: 26px</code>。
+        按预期，标题应该离面板顶部 26px——但实际是整块面板自己被往下推了 26px，
+        标题反而紧贴面板顶部。
+      </p>
+
+      <div class="panel-collapse">
+        <div class="inner-title">面板内标题（本应离顶部 26px）</div>
+        <div class="inner-body">
+          我的 <code style="font-family:Consolas,monospace;">margin-top</code> 和父元素的上外边距发生了合并（collapse）：
+          父子之间没有 padding / border 隔开时，子元素的 margin 会「穿透」到父元素外面，
+          让整个父元素跟着下移。
+        </div>
+      </div>
+
+      <p style="margin:16px 0 0;font-size:12.5px;color:#c4b08a;">
+        用 DevTools 选中外面那个虚线面板，看它的盒模型：顶部 margin 并不是 0。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 三个 bug ============ -->
+  <div class="bugs">
+    <div class="bug">
+      <div class="bug__no">BUG ①</div>
+      <h4>宽度写 400px，实际占 460px</h4>
+      <p>
+        默认 <code>box-sizing: content-box</code> 下，<code>width:400px</code> 只算内容区。
+        加上左右 padding（26×2）和边框（4×2），真实占位变成 <code>460px</code>。
+        父容器只有 460px，卡片贴着边缘、一有边框就溢出。
+      </p>
+    </div>
+    <div class="bug">
+      <div class="bug__no">BUG ②</div>
+      <h4>父子 margin 塌陷</h4>
+      <p>
+        父元素没有 padding / border 时，子元素的上外边距会和父元素合并，
+        导致「给标题加的间距」变成了「给整个面板加的间距」。页面上看起来只是位置偏了，
+        实际上是盒模型规则在起作用。
+      </p>
+    </div>
+    <div class="bug">
+      <div class="bug__no">BUG ③</div>
+      <h4>全靠手算尺寸</h4>
+      <p>
+        一旦以后要改 padding 或边框粗细，<code>width</code> 就得跟着重算，
+        否则溢出会再次出现。这不是「保持细心」能解决的，得从规则上消灭它。
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ 尺寸账本 ============ -->
+  <div class="ledger">
+    <div class="ledger__head">
+      <b>尺寸账本：用数字说话</b>
+      <span>当前页面真实生效的样式</span>
+    </div>
+    <table class="ledger-table">
+      <thead>
+        <tr><th>项目</th><th>计算</th><th>结果</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>卡片 <code>width</code></td>
+          <td>—</td>
+          <td class="sum">400px</td>
+          <td>开发者写下的值，只代表内容区</td>
+        </tr>
+        <tr>
+          <td>左右 padding</td>
+          <td><code>26px × 2</code></td>
+          <td>52px</td>
+          <td>内容区两侧的留白</td>
+        </tr>
+        <tr>
+          <td>左右 border</td>
+          <td><code>4px × 2</code></td>
+          <td>8px</td>
+          <td>边框也占空间</td>
+        </tr>
+        <tr>
+          <td>真实占位宽度</td>
+          <td><code>400 + 52 + 8</code></td>
+          <td class="bad">460px</td>
+          <td>父容器可用宽度也是 460px → 贴边 / 溢出</td>
+        </tr>
+        <tr>
+          <td>子元素 margin-top</td>
+          <td><code>26px</code></td>
+          <td class="bad">被合并到父元素上</td>
+          <td>父子之间没有 padding / border 隔开</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ 翻页 ============ -->
+  <nav class="pager" aria-label="翻页">
+    <a href="../01-css-basics/index.html">
+      <small>← 返回</small>
+      <b>任务 1 · CSS 入门</b>
+    </a>
+    <a class="go next" href="card-after.html">
+      <small>修复后 →</small>
+      <b>任务 2 · 看正确写法（box-sizing: border-box）</b>
+    </a>
+  </nav>
+
+  <footer class="foot">
+    <p><b>任务 2 · CSS 盒模型 · 修复前</b>　·　这一页的问题在 <code style="font-family:Consolas,monospace;">card-after.html</code> 中逐个修好。</p>
+    <p>建议操作：F12 → Elements → 选中 <code style="font-family:Consolas,monospace;">.card</code> → 右侧 Computed 面板看真实 width，再滚到 Layout / box model 方块图对比。</p>
+  </footer>
+
+</div>
+</body>
+</html>

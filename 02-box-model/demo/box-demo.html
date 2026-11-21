@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务2 · 交互式盒模型演示 | content / padding / border / margin</title>
+<meta name="description" content="拖动滑块，实时观察内容区、内边距、边框、外边距与 box-sizing 对元素实际尺寸的影响。">
+<style>
+  :root{
+    --bg:#0a0e15;
+    --panel:#121a26;
+    --line:#233248;
+    --ink:#e8eef7;
+    --muted:#93a4bb;
+    --accent:#4f9cf9;
+    --green:#2fe0c6;
+    --amber:#f5b642;
+    --red:#ff6b5e;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;padding:32px 20px 60px;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    font-size:15.5px;line-height:1.7;color:var(--ink);
+    background:
+      radial-gradient(1100px 560px at 92% -8%, rgba(79,156,249,.12), transparent 62%),
+      radial-gradient(800px 420px at 2% 16%, rgba(47,224,198,.06), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;}
+  h1,h2,h3{margin:0;line-height:1.3;}
+  code{font-family:Consolas,"JetBrains Mono",monospace;background:rgba(79,156,249,.12);color:#a8d3ff;padding:1px 5px;border-radius:4px;font-size:.9em;}
+
+  /* ---------- 页头 ---------- */
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px;}
+  .crumb{font-size:12.5px;color:var(--muted);}
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px dashed rgba(147,164,187,.4);}
+  .crumb a:hover{color:var(--accent);}
+  .crumb span{opacity:.45;margin:0 5px;}
+  h1{font-size:clamp(22px,3vw,30px);margin-top:8px;}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px;max-width:70ch;}
+  .eq{font-family:Consolas,monospace;font-size:12.5px;color:var(--green);background:rgba(47,224,198,.08);border:1px solid rgba(47,224,198,.22);padding:6px 12px;border-radius:8px;white-space:nowrap;}
+
+  /* ---------- 控制区布局 ---------- */
+  .layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start;}
+  @media (max-width:960px){ .layout{grid-template-columns:1fr;} }
+
+  .controls{
+    padding:18px;
+    border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(170deg,#14202f,#111927 70%);
+  }
+  .controls h2{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+  .controls h2 span{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:500;}
+
+  .ctl{margin-bottom:13px;}
+  .ctl__row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;}
+  .ctl__row label{font-size:13px;color:#cad8ea;}
+  .ctl__row output{font-family:Consolas,monospace;font-size:12.5px;color:var(--accent);min-width:64px;text-align:right;}
+  .ctl .note{font-size:11px;color:#6f819a;margin-top:2px;}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:22px;background:transparent;cursor:pointer;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:999px;
+    background:rgba(255,255,255,.09);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:18px;height:18px;margin-top:-6px;border-radius:50%;
+    background:var(--accent);border:2px solid #dcebff;
+    box-shadow:0 0 0 3px rgba(79,156,249,.2);
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.09);}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #dcebff;}
+
+  input[type=range][data-c=padding]::-webkit-slider-thumb{background:#8fbf7a;box-shadow:0 0 0 3px rgba(143,191,122,.2);}
+  input[type=range][data-c=border]::-webkit-slider-thumb{background:var(--amber);box-shadow:0 0 0 3px rgba(245,182,66,.2);}
+  input[type=range][data-c=margin]::-webkit-slider-thumb{background:#c78ee8;box-shadow:0 0 0 3px rgba(199,142,232,.2);}
+
+  .switch-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:16px 0 4px;padding:11px 13px;border-radius:10px;
+    border:1px solid rgba(79,156,249,.3);background:rgba(79,156,249,.07);
+    font-size:13px;color:#cfe0f5;
+  }
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:12.5px;}
+  .switch input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer;}
+
+  .presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+  .presets button{
+    font-family:inherit;font-size:12px;
+    padding:5px 10px;border-radius:7px;cursor:pointer;
+    color:#b9c8dc;background:rgba(255,255,255,.04);
+    border:1px solid var(--line);transition:.15s ease;
+  }
+  .presets button:hover{color:#fff;border-color:rgba(79,156,249,.5);background:rgba(79,156,249,.1);}
+
+  /* ---------- 舞台 / 目标盒子 ---------- */
+  .stage-panel{
+    padding:18px 18px 20px;
+    border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(170deg,#101927,#0d1520 70%);
+    position:relative;overflow:hidden;
+  }
+  .stage-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-bottom:14px;font-size:12.5px;color:var(--muted);
+  }
+  .stage-bar b{color:#cad8ea;font-weight:600;}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0;}
+
+  .canvas{
+    position:relative;
+    min-height:480px;
+    display:grid;place-items:center;
+    padding:28px;
+    border-radius:12px;
+    background:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 100% 24px,
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 24px 100%,
+      #0a111a;
+    overflow:auto;
+  }
+
+  /* 盒子树：margin → border → padding → content */
+  #target{
+    position:relative;
+    /* 尺寸全部由 JS 写入内联样式 */
+  }
+  .box-margin,
+  .box-border,
+  .box-padding,
+  .box-content{
+    position:relative;
+    transition:background .2s ease, outline-color .2s ease;
+  }
+  .box-margin{
+    background:
+      repeating-linear-gradient(45deg, rgba(199,142,232,.2) 0 8px, rgba(199,142,232,.06) 8px 16px);
+    outline:1px dashed rgba(199,142,232,.6);
+  }
+  .box-border{
+    background:transparent;          /* 边框环用纯色描边画出来 */
+    border:0 solid #e8a63c;
+    box-sizing:border-box;
+  }
+  .box-padding{
+    background:
+      repeating-linear-gradient(-45deg, rgba(143,191,122,.26) 0 8px, rgba(143,191,122,.08) 8px 16px);
+    box-sizing:border-box;
+  }
+  .box-content{
+    display:grid;place-items:center;
+    border:1px dashed rgba(120,180,255,.5);
+    background:linear-gradient(160deg,#1e3d6b,#16294a 70%);
+    color:#f2f8ff;font-size:13px;font-weight:600;letter-spacing:.02em;
+    text-align:center;line-height:1.45;
+  }
+
+  /* 高亮（滑块 focus / hover 时点亮对应层） */
+  .hl-padding .box-padding{background:repeating-linear-gradient(-45deg, rgba(143,191,122,.5) 0 8px, rgba(143,191,122,.2) 8px 16px);}
+  .hl-border  .box-border {border-color:#ffc767;}
+  .hl-margin  .box-margin {background:repeating-linear-gradient(45deg, rgba(199,142,232,.44) 0 8px, rgba(199,142,232,.16) 8px 16px);}
+  .hl-content .box-content{background:linear-gradient(160deg,#2b5da0,#1d3f70 70%);}
+
+  /* 层标签 */
+  .layer-tag{
+    position:absolute;
+    font-family:Consolas,monospace;font-size:10px;letter-spacing:.04em;
+    padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none;
+    z-index:5;opacity:.92;
+  }
+  .tag-content{left:50%;top:50%;transform:translate(-50%,-50%);color:#dcebff;background:rgba(10,22,38,.55);}
+  .tag-padding{top:2px;left:50%;transform:translateX(-50%);color:#d8f5c8;background:rgba(17,32,14,.75);}
+  .tag-border {top:-2px;left:4px;color:#2a1d04;background:#f5c56a;}
+  .tag-margin {bottom:2px;left:50%;transform:translateX(-50%);color:#f0d7ff;background:rgba(44,22,60,.8);}
+
+  /* ---------- 数据面板 ---------- */
+  .readout{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+    margin-top:12px;
+  }
+  @media (max-width:760px){ .readout{grid-template-columns:1fr 1fr;} }
+  .stat{
+    padding:10px 12px;border-radius:10px;
+    border:1px solid var(--line);background:rgba(255,255,255,.025);
+  }
+  .stat span{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em;}
+  .stat b{display:block;margin-top:2px;font-family:Consolas,monospace;font-size:16px;color:#dcebff;font-weight:600;}
+  .stat.warn{border-color:rgba(255,107,94,.45);background:rgba(255,107,94,.06);}
+  .stat.warn b{color:#ff9a90;}
+  .stat.good{border-color:rgba(47,224,198,.35);background:rgba(47,224,198,.06);}
+  .stat.good b{color:#8df0e2;}
+
+  .css-out{
+    margin-top:12px;border-radius:10px;
+    border:1px solid var(--line);background:#0b1320;overflow:hidden;
+  }
+  .css-out__bar{
+    display:flex;justify-content:space-between;padding:7px 12px;
+    border-bottom:1px solid #182231;font-family:Consolas,monospace;
+    font-size:11px;color:#7d8fa8;letter-spacing:.05em;
+  }
+  .css-out pre{
+    margin:0;padding:11px 13px;overflow-x:auto;
+    font-family:Consolas,monospace;font-size:12px;line-height:1.8;color:#cfe0f5;
+  }
+
+  .verdict{
+    margin-top:11px;padding:10px 13px;border-radius:9px;font-size:12.5px;line-height:1.65;
+    border:1px solid rgba(245,182,66,.35);background:rgba(245,182,66,.07);color:#f2d9a3;
+  }
+  .verdict.ok{border-color:rgba(47,224,198,.35);background:rgba(47,224,198,.07);color:#a9f2e7;}
+
+  /* ---------- 底部表格 ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+  @media (max-width:860px){ .grid2{grid-template-columns:1fr;} }
+  .panel{
+    padding:18px;border-radius:14px;border:1px solid var(--line);
+    background:linear-gradient(170deg,#121c2a,#101722 70%);
+  }
+  .panel h2{font-size:15px;margin-bottom:10px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #1a2433;vertical-align:top;}
+  th{font-size:11px;letter-spacing:.07em;color:var(--muted);text-transform:uppercase;}
+  tr:last-child td{border-bottom:0;}
+  td code{background:rgba(255,255,255,.05);color:#a8d3ff;font-family:Consolas,monospace;font-size:12px;padding:1px 5px;border-radius:4px;}
+  .ck{color:var(--green);font-weight:700;}
+  .no{color:#ff9a90;font-weight:700;}
+
+  .foot{margin-top:26px;padding-top:18px;border-top:1px solid #16202d;color:#657792;font-size:12.5px;line-height:1.9;}
+  .foot a{color:#8fb6e6;}
+
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <nav class="crumb">
+        <a href="../README.md">week2-training</a><span>/</span>
+        <a href="card-before.html">任务2</a><span>/</span>
+        <span>盒模型演示</span>
+      </nav>
+      <h1>盒模型，动手调一调就懂了</h1>
+      <p class="sub">拖动左侧滑块，观察右侧盒子的四层结构如何变化。重点看两个数字：<b>内容尺寸</b> 和 <b>实际占位尺寸</b>——切换 <code>box-sizing</code> 时，它们的关系会变。</p>
+    </div>
+    <div class="eq">总占位 = margin + border + padding + content</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- ================== 控制区 ================== -->
+    <aside class="controls" aria-label="盒模型参数控制">
+      <h2>参数 <span>拖我</span></h2>
+
+      <div class="ctl" data-c="width">
+        <div class="ctl__row"><label for="width">内容宽度 width</label><output id="width-out">260px</output></div>
+        <input type="range" id="width" data-c="width" min="80" max="420" step="2" value="260">
+        <div class="ctl__note" style="font-size:11px;color:#6f819a;margin-top:2px;">border-box 下它表示总宽；content-box 下只表示内容区</div>
+      </div>
+
+      <div class="ctl" data-c="height">
+        <div class="ctl__row"><label for="height">内容高度 height</label><output id="height-out">160px</output></div>
+        <input type="range" id="height" data-c="height" min="60" max="320" step="2" value="160">
+      </div>
+
+      <div class="ctl" data-c="padding">
+        <div class="ctl__row"><label for="padding">内边距 padding</label><output id="padding-out">20px</output></div>
+        <input type="range" id="padding" data-c="padding" min="0" max="60" step="1" value="20">
+      </div>
+
+      <div class="ctl" data-c="border">
+        <div class="ctl__row"><label for="border">边框 border</label><output id="border-out">6px</output></div>
+        <input type="range" id="border" data-c="border" min="0" max="24" step="1" value="6">
+      </div>
+
+      <div class="ctl" data-c="margin">
+        <div class="ctl__row"><label for="margin">外边距 margin</label><output id="margin-out">14px</output></div>
+        <input type="range" id="margin" data-c="margin" min="0" max="60" step="1" value="14">
+        <div class="ctl__note" style="font-size:11px;color:#6f819a;margin-top:2px;">margin 不计入背景，把盒子与其他元素隔开</div>
+      </div>
+
+      <div class="switch-row">
+        <span>box-sizing</span>
+        <label class="switch">
+          <input type="checkbox" id="box-sizing">
+          <span id="bs-label">content-box</span>
+        </label>
+      </div>
+      <div style="font-size:11.5px;color:#6f819a;line-height:1.6;">
+        默认关闭 = <code>content-box</code>（width 只算内容）；打开 = <code>border-box</code>（width 含 padding + border）。
+      </div>
+
+      <div class="presets">
+        <button type="button" data-preset="card">标准卡片</button>
+        <button type="button" data-preset="button">按钮</button>
+        <button type="button" data-preset="badge">小标签</button>
+        <button type="button" data-preset="reset">重置</button>
+      </div>
+    </aside>
+
+    <!-- ================== 舞台 ================== -->
+    <section class="stage-panel" aria-label="盒模型可视化">
+      <div class="stage-bar">
+        <b>舞台：把鼠标放到各层上会高亮</b>
+        <div class="legend">
+          <span><i style="background:rgba(199,142,232,.55)"></i>margin</span>
+          <span><i style="background:#f5c56a"></i>border</span>
+          <span><i style="background:rgba(143,191,122,.6)"></i>padding</span>
+          <span><i style="background:rgba(79,156,249,.6)"></i>content</span>
+        </div>
+      </div>
+
+      <div class="canvas">
+        <div id="target">
+          <!-- margin -->
+          <div class="box-margin" id="m-margin">
+            <span class="layer-tag tag-margin" id="tag-margin">margin</span>
+            <!-- border -->
+            <div class="box-border" id="m-border">
+              <span class="layer-tag tag-border" id="tag-border">border</span>
+              <!-- padding -->
+              <div class="box-padding" id="m-padding">
+                <span class="layer-tag tag-padding" id="tag-padding">padding</span>
+                <!-- content -->
+                <div class="box-content" id="m-content">content</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数据 -->
+      <div class="readout">
+        <div class="stat">
+          <span>content 宽 × 高</span>
+          <b id="r-content">260 × 160</b>
+        </div>
+        <div class="stat">
+          <span>真实占位（不含 margin）</span>
+          <b id="r-total">312 × 212</b>
+        </div>
+        <div class="stat">
+          <span>加 margin 后总占位</span>
+          <b id="r-outer">340 × 240</b>
+        </div>
+        <div class="stat" id="r-mode">
+          <span>box-sizing</span>
+          <b>content-box</b>
+        </div>
+      </div>
+
+      <div class="css-out">
+        <div class="css-out__bar"><span>当前等价 CSS</span><span>element.style</span></div>
+        <pre id="css-out">width: 260px;
+height: 160px;
+padding: 20px;
+border: 6px solid;
+margin: 14px;
+box-sizing: content-box;</pre>
+      </div>
+
+      <div class="verdict" id="verdict">
+        当前是默认的 <b>content-box</b>：你写的 width 只算内容区，
+        加上 padding 和 border 之后，盒子会「变胖」——写 260 实际占 312。
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================== 说明表格 ================== -->
+  <div class="grid2">
+    <div class="panel">
+      <h2>content-box vs border-box</h2>
+      <table>
+        <thead><tr><th>问题</th><th>content-box</th><th>border-box</th></tr></thead>
+        <tbody>
+          <tr><td><code>width</code> 指什么</td><td>只有内容区</td><td>内容 + padding + border</td></tr>
+          <tr><td>设 <code>width:300px; padding:20px; border:5px</code> 实际占多宽</td><td class="no">350px</td><td class="ck">300px</td></tr>
+          <tr><td>改 padding 要不要重算 width</td><td class="no">要</td><td class="ck">不用</td></tr>
+          <tr><td>谁更适合当项目默认</td><td>—</td><td class="ck">✓ 推荐</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>四层结构，从里到外</h2>
+      <table>
+        <thead><tr><th>层</th><th>作用</th><th>会不会撑大元素</th><th>背景怎么画</th></tr></thead>
+        <tbody>
+          <tr><td><code>content</code></td><td>文字 / 图片真正待的地方</td><td>它是本体</td><td>被内容占据</td></tr>
+          <tr><td><code>padding</code></td><td>内容到边框的内留白</td><td class="no">会（content-box）</td><td class="ck">会画到</td></tr>
+          <tr><td><code>border</code></td><td>边框，可以是透明 / 圆角</td><td class="no">会</td><td>边框区域</td></tr>
+          <tr><td><code>margin</code></td><td>与邻居拉开距离</td><td>不影响自身尺寸</td><td class="no">不画背景</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p><b>任务 2 · 交互式盒模型演示</b>　·　尺寸计算由 JS 完成，所有数值都能在 DevTools 的 Elements → Computed 里核对。</p>
+    <p>下一步：看 <a href="card-before.html">card-before.html</a>（故意写坏）与 <a href="card-after.html">card-after.html</a>（修复后）。</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 状态 ---------- */
+  var state = {
+    width: 260,
+    height: 160,
+    padding: 20,
+    border: 6,
+    margin: 14,
+    borderBox: false
+  };
+
+  var PRESETS = {
+    card:  { width: 320, height: 180, padding: 24, border: 2, margin: 16, borderBox: true },
+    button:{ width: 140, height: 44,  padding: 10, border: 2, margin: 8,  borderBox: true },
+    badge: { width: 96,  height: 30,  padding: 6,  border: 1, margin: 6,  borderBox: true },
+    reset: { width: 260, height: 160, padding: 20, border: 6, margin: 14, borderBox: false }
+  };
+
+  var DEFAULT = { width: 260, height: 160, padding: 20, border: 6, margin: 14, borderBox: false };
+
+  /* ---------- DOM ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+
+  var sliders = {
+    width: $('width'),
+    height: $('height'),
+    padding: $('padding'),
+    border: $('border'),
+    margin: $('margin')
+  };
+  var outputs = {
+    width: $('width-out'),
+    height: $('height-out'),
+    padding: $('padding-out'),
+    border: $('border-out'),
+    margin: $('margin-out')
+  };
+
+  var mMargin = $('m-margin');
+  var mBorder = $('m-border');
+  var mPadding = $('m-padding');
+  var mContent = $('m-content');
+
+  var tagMargin = $('tag-margin');
+  var tagBorder = $('tag-border');
+  var tagPadding = $('tag-padding');
+
+  var boxSizing = $('box-sizing');
+  var bsLabel = $('bs-label');
+
+  var rContent = $('r-content');
+  var rTotal = $('r-total');
+  var rOuter = $('r-outer');
+  var statMode = $('r-mode');
+  var cssOut = $('css-out');
+  var verdict = $('verdict');
+
+  /* ---------- 计算 ---------- */
+  function compute() {
+    var p = state.padding, b = state.border, m = state.margin;
+
+    // box-sizing 下 width/height 的含义不同，但视觉上「元素外框宽度」始终 = 输入的 width（border-box）
+    // 或 width + padding*2 + border*2（content-box）
+    var outerW, outerH, contentW, contentH;
+
+    if (state.borderBox) {
+      outerW = state.width;
+      outerH = state.height;
+      contentW = Math.max(0, outerW - p * 2 - b * 2);
+      contentH = Math.max(0, outerH - p * 2 - b * 2);
+    } else {
+      contentW = state.width;
+      contentH = state.height;
+      outerW = contentW + p * 2 + b * 2;
+      outerH = contentH + p * 2 + b * 2;
+    }
+
+    return {
+      contentW: contentW,
+      contentH: contentH,
+      outerW: outerW,
+      outerH: outerH,
+      totalW: outerW + m * 2,
+      totalH: outerH + m * 2
+    };
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render() {
+    var r = compute();
+    var p = state.padding, b = state.border, m = state.margin;
+
+    /* 盒子树尺寸 */
+    mMargin.style.width = r.totalW + 'px';
+    mMargin.style.height = r.totalH + 'px';
+    mMargin.style.padding = m + 'px';
+
+    mBorder.style.width = r.outerW + 'px';
+    mBorder.style.height = r.outerH + 'px';
+    mBorder.style.borderWidth = b + 'px';
+    mBorder.style.padding = 0;
+    mBorder.style.background = 'transparent';
+
+    mPadding.style.width = Math.max(0, r.outerW - b * 2) + 'px';
+    mPadding.style.height = Math.max(0, r.outerH - b * 2) + 'px';
+    mPadding.style.padding = p + 'px';
+
+    mContent.style.width = r.contentW + 'px';
+    mContent.style.height = r.contentH + 'px';
+
+    /* 层标签位置跟着走 */
+    tagBorder.style.display = b > 0 ? 'block' : 'none';
+    tagPadding.style.display = p > 0 ? 'block' : 'none';
+    tagMargin.style.display = m > 0 ? 'block' : 'none';
+
+    mContent.textContent = r.contentW + ' × ' + r.contentH;
+
+    /* 输出 */
+    outputs.width.textContent = state.width + 'px';
+    outputs.height.textContent = state.height + 'px';
+    outputs.padding.textContent = p + 'px';
+    outputs.border.textContent = b + 'px';
+    outputs.margin.textContent = m + 'px';
+
+    rContent.textContent = r.contentW + ' × ' + r.contentH;
+    rTotal.textContent = r.outerW + ' × ' + r.outerH;
+    rOuter.textContent = r.totalW + ' × ' + r.totalH;
+
+    statMode.querySelector('b').textContent = state.borderBox ? 'border-box' : 'content-box';
+    statMode.className = 'stat ' + (state.borderBox ? 'good' : 'warn');
+
+    bsLabel.textContent = state.borderBox ? 'border-box' : 'content-box';
+
+    /* CSS 输出 */
+    cssOut.textContent =
+      'width: ' + state.width + 'px;\n' +
+      'height: ' + state.height + 'px;\n' +
+      'padding: ' + p + 'px;\n' +
+      'border: ' + b + 'px solid;\n' +
+      'margin: ' + m + 'px;\n' +
+      'box-sizing: ' + (state.borderBox ? 'border-box' : 'content-box') + ';';
+
+    /* 结论文案 */
+    if (state.borderBox) {
+      verdict.className = 'verdict ok';
+      verdict.innerHTML =
+        '当前是 <b>border-box</b>：你写的 width/height 就是最终外框尺寸。' +
+        '内容区被 padding 和 border 向内挤压，变成 <b>' + r.contentW + ' × ' + r.contentH + '</b>，' +
+        '但整个盒子仍稳稳占 <b>' + r.outerW + ' × ' + r.outerH + '</b>——改 padding 不会把邻居挤走。';
+    } else {
+      verdict.className = 'verdict';
+      verdict.innerHTML =
+        '当前是默认的 <b>content-box</b>：你写的 width 只算内容区，' +
+        '加上 padding 和 border 之后盒子会「变胖」——写 ' + state.width +
+        ' 实际占 <b>' + r.outerW + '</b>。想控制最终宽度，就得手动减掉 padding 和 border。';
+    }
+  }
+
+  /* ---------- 事件 ---------- */
+  Object.keys(sliders).forEach(function (key) {
+    sliders[key].addEventListener('input', function (e) {
+      state[key] = Number(e.target.value);
+      render();
+    });
+
+    /* 焦点 / 悬停时高亮对应层 */
+    var stage = document.querySelector('.canvas');
+    var cls = 'hl-' + key;
+    function on() { stage.classList.add(cls); }
+    function off() { stage.classList.remove(cls); }
+    sliders[key].addEventListener('focus', on);
+    sliders[key].addEventListener('blur', off);
+    sliders[key].addEventListener('pointerenter', on);
+    sliders[key].addEventListener('pointerleave', off);
+  });
+
+  boxSizing.addEventListener('change', function (e) {
+    state.borderBox = e.target.checked;
+    render();
+  });
+
+  /* 预设 */
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-preset');
+      var p = PRESETS[name] || DEFAULT;
+      Object.keys(p).forEach(function (k) {
+        if (k === 'borderBox') {
+          state.borderBox = p[k];
+          boxSizing.checked = p[k];
+        } else {
+          state[k] = p[k];
+          sliders[k].value = p[k];
+        }
+      });
+      render();
+    });
+  });
+
+  /* 键盘可访问性：左右键在滑块上本来就能用，这里不额外拦截 */
+  render();
+})();
+</script>
+</body>
+</html>

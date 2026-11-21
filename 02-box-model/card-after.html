@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务2 · 盒模型：修复后的信息卡片</title>
+<meta name="description" content="修复前三个盒模型 bug：box-sizing、margin 塌陷、尺寸可维护性。">
+<style>
+  /* ==========================================================
+     与 card-before.html 的差异只有三处：
+     ① * { box-sizing: border-box }
+     ② .card 宽度 400px，但不再需要手算 padding/border
+     ③ 父级加 padding 或给父级 overflow:auto，阻断 margin 塌陷
+     ========================================================== */
+
+  :root{
+    --bg:#0a0e15;
+    --line:#233248;
+    --ink:#e8eef7;
+    --muted:#93a4bb;
+    --accent:#4f9cf9;
+    --green:#2fe0c6;
+    --amber:#f5b642;
+  }
+
+  /* ============ 修复 ①：全站统一 border-box ============ */
+  *,
+  *::before,
+  *::after{
+    box-sizing:border-box;
+  }
+
+  body{
+    margin:0;padding:44px 20px 60px;
+    min-height:100vh;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    font-size:16px;line-height:1.75;
+    color:var(--ink);
+    background:
+      radial-gradient(1000px 520px at 90% -10%, rgba(47,224,198,.09), transparent 60%),
+      radial-gradient(900px 480px at 6% 20%, rgba(79,156,249,.07), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  /* ============ 页头 ============ */
+  .crumb{font-size:13px;color:var(--muted);letter-spacing:.02em;}
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px dashed rgba(147,164,187,.4);}
+  .crumb a:hover{color:var(--accent);}
+  .crumb span{opacity:.45;margin:0 6px;}
+
+  .head{margin:18px 0 26px;}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:4px 12px;border-radius:999px;
+    border:1px solid rgba(47,224,198,.45);background:rgba(47,224,198,.1);
+    font-size:12px;letter-spacing:.1em;color:#8df0e2;
+  }
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);}
+
+  h1{font-size:clamp(26px,3.6vw,38px);margin:12px 0 8px;line-height:1.25;letter-spacing:.01em;}
+  h1 em{font-style:normal;color:var(--green);}
+  .head p{color:var(--muted);max-width:66ch;margin:0;}
+
+  h2{font-size:19px;margin:0 0 6px;}
+  .muted{color:var(--muted);}
+  code{
+    font-family:Consolas,"JetBrains Mono",monospace;
+    background:rgba(79,156,249,.12);color:#a8d3ff;
+    padding:1px 6px;border-radius:5px;font-size:.9em;
+  }
+
+  /* ============ 舞台 ============ */
+  .stage{
+    position:relative;
+    margin:26px 0 30px;
+    padding:30px 26px;
+    border-radius:16px;
+    border:1px dashed rgba(47,224,198,.32);
+    background:
+      repeating-linear-gradient(45deg, rgba(47,224,198,.03) 0 12px, transparent 12px 24px),
+      rgba(12,18,27,.6);
+  }
+  .stage__label{
+    position:absolute;top:-11px;left:20px;
+    padding:1px 10px;border-radius:6px;
+    background:#141d2b;border:1px solid var(--line);
+    font-size:11.5px;letter-spacing:.1em;color:var(--muted);
+  }
+
+  .tray{
+    width:460px;max-width:100%;
+    padding:18px;
+    border:2px dashed rgba(79,156,249,.55);
+    border-radius:12px;
+    background:rgba(79,156,249,.05);
+    position:relative;
+  }
+  .tray::after{
+    content:"父容器：宽 460px，卡片 400px（含 padding / border）→ 余量 60px，不再贴边";
+    display:block;margin-top:10px;
+    font-size:12px;color:#8fb6e6;letter-spacing:.04em;
+  }
+
+  /* ============ 修复后的卡片 ============ */
+  .card{
+    width:400px;              /* 现在是「真实占位宽度」，别再手算 padding */
+    max-width:100%;
+    padding:26px;
+    border:4px solid #2b6a62;
+    border-radius:14px;
+    margin-bottom:26px;
+    background:linear-gradient(165deg,#10231f,#0f1a21 70%);
+    color:var(--ink);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 34px rgba(0,0,0,.35);
+  }
+  .tray .card:last-child{margin-bottom:0;}
+
+  .card h3{
+    margin:0 0 14px;
+    padding-bottom:10px;
+    font-size:19px;
+    color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .card p{margin:0;color:#c6d4e6;font-size:14.5px;}
+
+  .card .meta{
+    display:flex;gap:8px;flex-wrap:wrap;
+    margin-top:18px;padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .chip{
+    font-size:12px;padding:3px 10px;border-radius:999px;
+    border:1px solid rgba(47,224,198,.3);color:#9fe8dc;background:rgba(47,224,198,.07);
+  }
+
+  /* ============ 修复 ②：阻断 margin 塌陷 ============ */
+  .nest{
+    margin-top:34px;
+    padding:22px;
+    border-radius:14px;
+    border:1px solid rgba(47,224,198,.32);
+    background:rgba(47,224,198,.04);
+  }
+  .nest h3{margin:0 0 4px;font-size:17px;color:#8df0e2;}
+  .nest > p{margin:0 0 16px;font-size:13.5px;color:#9dbfb9;}
+
+  .panel-fixed{
+    background:#0f1a1a;
+    border:1px solid rgba(47,224,198,.28);
+    border-radius:10px;
+    /* 修复方式 A：给父元素 padding —— 有 padding 就不会和子元素上方 margin 合并 */
+    padding-top:1px;
+    overflow:hidden;             /* 修复方式 B：BFC / overflow 也能阻断，但也可能裁内容，按需选 */
+  }
+  .panel-fixed .inner-title{
+    margin:25px 14px 0;          /* 现在这 25px 是真正的「标题到面板顶部的距离」 */
+    padding:10px 14px;
+    background:rgba(47,224,198,.13);
+    border-radius:8px;
+    font-size:14px;color:#a9f2e7;
+  }
+  .panel-fixed .inner-body{
+    padding:12px 14px 16px;
+    font-size:13.5px;color:#b9c8dc;
+  }
+
+  /* ============ 修复明细 ============ */
+  .fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;}
+  @media (max-width:900px){ .fixes{grid-template-columns:1fr;} }
+  .fix{
+    padding:18px;
+    border-radius:13px;
+    border:1px solid rgba(47,224,198,.3);
+    background:linear-gradient(165deg,#101f1e,#0f161c 70%);
+  }
+  .fix__no{font-family:Consolas,monospace;font-size:11px;letter-spacing:.14em;color:#7fe3d5;}
+  .fix h4{margin:6px 0 8px;font-size:15px;color:#c9f7f0;}
+  .fix p{margin:0 0 10px;font-size:13px;line-height:1.75;color:#a9c4c0;}
+  .fix p:last-child{margin-bottom:0;}
+  .fix pre{
+    margin:0;padding:10px 12px;border-radius:8px;
+    background:#0a1214;border:1px solid rgba(47,224,198,.18);
+    font-family:Consolas,monospace;font-size:12px;line-height:1.7;color:#bfe9e2;
+    overflow-x:auto;
+  }
+
+  /* ============ 对照表 ============ */
+  .compare{
+    margin-top:26px;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:linear-gradient(165deg,#16202e,#121a26 70%);
+  }
+  .compare__head{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:13px 18px;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.02);font-size:13px;color:var(--muted);
+  }
+  .compare__head b{color:var(--ink);font-size:14px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #1a2433;vertical-align:top;}
+  th{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase;}
+  tr:last-child td{border-bottom:0;}
+  td.before{color:#ff9a90;}
+  td.after{color:#8df0e2;}
+  td code{background:rgba(255,255,255,.05);color:#a8d3ff;font-family:Consolas,monospace;font-size:12.5px;}
+
+  /* ============ 页脚 / 翻页 ============ */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    margin:40px 0 0;padding-top:26px;border-top:1px solid #1a2433;
+  }
+  @media (max-width:640px){ .pager{grid-template-columns:1fr;} }
+  .pager a{
+    display:block;padding:15px 18px;border-radius:12px;text-decoration:none;
+    border:1px solid var(--line);background:#121a26;color:var(--ink);transition:.16s ease;
+  }
+  .pager a:hover{border-color:rgba(79,156,249,.55);background:#162233;}
+  .pager small{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;}
+  .pager b{font-size:15px;}
+  .pager .next{text-align:right;}
+  .pager .go{border-color:rgba(245,182,66,.4);background:rgba(245,182,66,.06);}
+  .pager .go:hover{border-color:var(--amber);background:rgba(245,182,66,.12);}
+
+  .foot{margin:28px auto 0;padding-top:20px;border-top:1px solid #141d29;color:#657792;font-size:12.5px;line-height:1.9;}
+
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="crumb">
+    <a href="../README.md">week2-training</a><span>/</span>
+    <a href="../01-css-basics/index.html">任务1</a><span>/</span>
+    <a href="card-before.html">任务2</a><span>/</span>
+    <span>修复后</span>
+  </nav>
+
+  <header class="head">
+    <span class="status">DEMO · AFTER · 修复后的版本</span>
+    <h1>同一张卡片，<em>三个改动</em>把它修好了</h1>
+    <p>
+      对比 <a href="card-before.html" style="color:#8df0e2;">card-before.html</a>：结构几乎没动，
+      只改了盒模型的三条规则——这就是「从规则上解决」，而不是「这次小心点」。
+    </p>
+  </header>
+
+  <section class="stage" aria-label="修复后的卡片演示区域">
+    <div class="stage__label">STAGE · 同样 460px 的容器，同样的 400px 卡片</div>
+
+    <div class="tray">
+      <article class="card">
+        <h3>个人信息卡片</h3>
+        <p>我是唐泽鹏，2026 级软件工程专业。喜欢汽车、代码，以及把乱七八糟的页面收拾干净。</p>
+        <div class="meta">
+          <span class="chip">湖南</span>
+          <span class="chip">18 岁</span>
+          <span class="chip">软件工程</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="nest">
+      <h3>嵌套区块：margin 不再塌陷</h3>
+      <p>
+        面板由 <code>padding-top:1px</code> 和 <code>overflow:hidden</code> 撑出一道边界，
+        让父子之间不再「紧贴」，子元素的 <code>margin-top:25px</code> 就能正常生效——
+        标题终于离面板顶部 25px 了。
+      </p>
+
+      <div class="panel-fixed">
+        <div class="inner-title">面板内标题（离顶部 25px）</div>
+        <div class="inner-body">
+          现在这个 <code>margin-top</code> 只作用在标题自己身上，不会再「穿透」把整个面板推下去。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 三个修复 ============ -->
+  <div class="fixes">
+    <div class="fix">
+      <div class="fix__no">FIX ①</div>
+      <h4>统一 box-sizing: border-box</h4>
+      <p>让 <code>width</code> 从「内容宽」变成「含 padding + border 的总宽」，再也不用为改 padding 重算 width。</p>
+      <pre>*, *::before, *::after {
+  box-sizing: border-box;
+}</pre>
+    </div>
+    <div class="fix">
+      <div class="fix__no">FIX ②</div>
+      <h4>给父级加边界，阻断塌陷</h4>
+      <p>父子 margin 塌陷的触发条件是「中间没有任何东西」。给父级加 <code>padding-top</code>、<code>border-top</code>，或用 <code>overflow:hidden</code> 建立 BFC，都能阻断。</p>
+      <pre>.panel {
+  padding-top: 1px;
+  /* 或 overflow: hidden; */
+}</pre>
+    </div>
+    <div class="fix">
+      <div class="fix__no">FIX ③</div>
+      <h4>用 gap 代替相邻 margin</h4>
+      <p>卡片纵向排列时，把 <code>margin-bottom</code> 换成 Flex 的 <code>gap</code>，间距交给布局容器统一管理，不会有「最后一个多出 26px」这种尾巴问题。</p>
+      <pre>.list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}</pre>
+    </div>
+  </div>
+
+  <!-- ============ 修复前后对照 ============ -->
+  <div class="compare">
+    <div class="compare__head">
+      <b>修复前后对照</b>
+      <span>同一张卡片，三行 CSS 之差</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>项目</th><th>修复前</th><th>修复后</th><th>原因</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>box-sizing</code></td>
+          <td class="before">content-box（默认）</td>
+          <td class="after">border-box</td>
+          <td>width 从「内容宽」变成「总宽」</td>
+        </tr>
+        <tr>
+          <td>卡片真实占位宽度</td>
+          <td class="before">460px（400 + 52 + 8）</td>
+          <td class="after">400px（含 padding / border）</td>
+          <td>460px 容器里终于有余量</td>
+        </tr>
+        <tr>
+          <td>子元素 margin-top</td>
+          <td class="before">穿透到父元素</td>
+          <td class="after">留在子元素上生效</td>
+          <td>父级有了 padding / BFC 边界</td>
+        </tr>
+        <tr>
+          <td>卡片之间的间距</td>
+          <td class="before">margin-bottom 手写</td>
+          <td class="after">flex + gap 统一管理</td>
+          <td>最后一个元素不会多出间距</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="pager" aria-label="翻页">
+    <a href="card-before.html">
+      <small>← 对比</small>
+      <b>回到修复前版本</b>
+    </a>
+    <a class="go next" href="demo/box-demo.html">
+      <small>动手玩 →</small>
+      <b>交互式盒模型演示（调参数看结果）</b>
+    </a>
+  </nav>
+
+  <footer class="foot">
+    <p><b>任务 2 · CSS 盒模型 · 修复后</b>　·　核心只有一句话：<code style="font-family:Consolas,monospace;">* { box-sizing: border-box; }</code> 应该成为每个项目的起手式。</p>
+    <p>记住盒子四层结构（由内到外）：<strong>content → padding → border → margin</strong>；背景默认画到 padding 外沿，不会画到 margin。</p>
+  </footer>
+
+</div>
+</body>
+</html>
