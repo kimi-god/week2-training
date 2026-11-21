@@ -1,0 +1,138 @@
+/* ============================================================
+   base.css —— 外部样式表（被 external.html 通过 <link> 引入）
+   作用：演示「HTML 管结构、CSS 管表现」的分离写法
+   ============================================================ */
+
+/* ---------- 1) 用 CSS 变量集中管理配色（改一处，全站生效） ---------- */
+:root {
+  --bg: #0b0f16;
+  --card: #141b27;
+  --line: #24344b;
+  --ink: #e8eef7;
+  --muted: #93a4bb;
+  --accent: #4f9cf9;
+  --accent-strong: #2f7fe8;
+}
+
+/* ---------- 2) 全局重置与文字基础样式 ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 85% -10%, #18243a 0%, var(--bg) 60%);
+}
+
+code {
+  font-family: Consolas, "JetBrains Mono", monospace;
+  font-size: .92em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(79, 156, 249, .14);
+  color: #9ecbff;
+}
+
+/* ---------- 3) 页头 ---------- */
+.site-head {
+  max-width: 760px;
+  margin: 0 auto 22px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid rgba(79, 156, 249, .45);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 12px 0 6px;
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: .01em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- 4) 卡片：背景 / 边框 / 圆角 / 内边距 / 阴影 ---------- */
+.card {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #17202e, var(--card) 55%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .38);
+}
+
+.card__title {
+  margin: 0 0 8px;
+  font-size: 21px;
+  color: #f4f8ff;
+}
+
+/* ---------- 5) 列表：去掉默认圆点，改成「标签」排一行 ---------- */
+.tag-list {
+  display: flex;          /* 这一行就是 Flex 布局：子元素自动横向排列 */
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: #b9c8dc;
+  background: rgba(255, 255, 255, .03);
+}
+
+.tag--accent {
+  border-color: rgba(79, 156, 249, .55);
+  background: rgba(79, 156, 249, .14);
+  color: #a9d1ff;
+}
+
+/* ---------- 6) 按钮：交互样式的起点 ---------- */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(47, 127, 232, .38);
+}
+
+.btn:active { transform: translateY(0); }
+
+/* ---------- 7) 页脚提示 ---------- */
+.hint {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13.5px;
+}

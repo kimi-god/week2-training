@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>引入方式①：外部样式表 | CSS 入门</title>
+
+  <!-- ============================================================
+       引入方式①：外部样式表（推荐）
+       <link rel="stylesheet" href="路径"> 把样式写进独立 .css 文件，
+       HTML 只负责结构，CSS 只负责表现，两者彻底分开。
+       ============================================================ -->
+  <link rel="stylesheet" href="base.css">
+</head>
+
+<body>
+  <!-- 下面这些元素本身没有任何 style 属性，样式全部来自 base.css -->
+  <header class="site-head">
+    <span class="badge">引入方式 ①</span>
+    <h1>外部样式表</h1>
+    <p class="lead">HTML 里只看到一行 <code>&lt;link rel="stylesheet" href="base.css"&gt;</code>，样式全在 <code>base.css</code>。</p>
+  </header>
+
+  <main class="card">
+    <h2 class="card__title">一个被 CSS 打扮过的卡片</h2>
+    <p>文字样式（字体、字号、行高、对齐）、背景、边框、圆角、阴影，全部由外部文件控制。</p>
+    <ul class="tag-list">
+      <li class="tag">结构 / HTML</li>
+      <li class="tag">表现 / CSS</li>
+      <li class="tag tag--accent">推荐用法</li>
+    </ul>
+    <button class="btn" type="button">假装这是一个按钮</button>
+  </main>
+
+  <footer class="hint">
+    <!-- 对比实验：把上面 <link> 那行注释掉，刷新页面 —— 样式全部消失，只剩浏览器默认外观 -->
+    <p>试着注释掉 <code>&lt;head&gt;</code> 里的 <code>&lt;link&gt;</code> 再刷新：页面立刻「素颜」。</p>
+  </footer>
+</body>
+</html>

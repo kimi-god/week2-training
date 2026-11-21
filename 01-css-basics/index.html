@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务1 · CSS 入门 | 开发者工作室第二周实训</title>
+<meta name="description" content="CSS 三种引入方式、基础选择器与优先级、常用基础样式、AI 辅助工作流。">
+<style>
+  /* ================= 0. 设计变量 ================= */
+  :root{
+    --bg:#0a0e15;
+    --panel:#121a26;
+    --panel-2:#16202e;
+    --line:#233248;
+    --line-soft:#1a2433;
+    --ink:#e8eef7;
+    --muted:#93a4bb;
+    --accent:#4f9cf9;
+    --accent-2:#2fe0c6;
+    --amber:#f5b642;
+    --red:#ff6b5e;
+    --code-bg:#0d1420;
+    --radius:16px;
+    --max:1100px;
+  }
+
+  /* ================= 1. 基础重置 ================= */
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.78;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 620px at 88% -8%, rgba(79,156,249,.16), transparent 62%),
+      radial-gradient(900px 500px at 4% 12%, rgba(47,224,198,.07), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:800;}
+  p{margin:0 0 12px;}
+  ul,ol{margin:0 0 12px;padding-left:1.35em;}
+  li{margin:4px 0;}
+  a{color:var(--accent);text-underline-offset:3px;}
+  a:hover{color:#8fc2ff;}
+  code{
+    font-family:Consolas,"JetBrains Mono",monospace;
+    font-size:.9em;
+    padding:1px 6px;
+    border-radius:5px;
+    background:rgba(79,156,249,.13);
+    color:#a8d3ff;
+    word-break:break-word;
+  }
+  strong{color:#fff;font-weight:700;}
+  ::selection{background:rgba(79,156,249,.32);}
+
+  /* ================= 2. 布局骨架 ================= */
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px;}
+
+  .hero{padding:52px 0 26px;position:relative;}
+  .crumb{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    font-size:13px;color:var(--muted);letter-spacing:.02em;
+  }
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px dashed rgba(147,164,187,.4);}
+  .crumb a:hover{color:var(--accent);}
+  .crumb span{opacity:.45;}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    margin:20px 0 14px;padding:4px 12px;
+    border:1px solid rgba(79,156,249,.4);border-radius:999px;
+    font-size:12px;letter-spacing:.14em;color:var(--accent);
+    background:rgba(79,156,249,.07);
+  }
+  .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 8px var(--accent-2);}
+
+  h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:.01em;}
+  h1 em{font-style:normal;color:var(--accent);}
+  .hero-desc{max-width:64ch;margin-top:14px;color:var(--muted);font-size:16.5px;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none;}
+  .chips li{
+    padding:5px 12px;border:1px solid var(--line);border-radius:999px;
+    font-size:12.5px;color:#b9c8dc;background:rgba(255,255,255,.025);
+  }
+
+  .toc{
+    display:flex;flex-wrap:wrap;gap:6px 18px;
+    margin:28px 0 6px;padding:12px 16px;
+    border:1px solid var(--line-soft);border-radius:12px;
+    background:rgba(255,255,255,.015);
+    font-size:13.5px;
+  }
+  .toc b{color:var(--muted);font-weight:600;margin-right:4px;}
+  .toc a{color:#c7d6ea;text-decoration:none;}
+  .toc a:hover{color:var(--accent);}
+
+  /* ================= 3. 章节 ================= */
+  .sec{padding:44px 0 10px;border-top:1px solid var(--line-soft);margin-top:38px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px;}
+  .sec-no{
+    font-family:Consolas,monospace;font-size:13px;font-weight:700;
+    color:var(--accent-2);letter-spacing:.1em;
+  }
+  h2{font-size:clamp(22px,3vw,28px);}
+  .sec-desc{color:var(--muted);max-width:72ch;margin:2px 0 22px;font-size:15px;}
+
+  /* ================= 4. 通用卡片 ================= */
+  .grid{display:grid;gap:16px;}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  @media (max-width:880px){ .g2,.g3{grid-template-columns:1fr;} }
+
+  .card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:linear-gradient(165deg,var(--panel-2),var(--panel) 70%);
+    padding:22px 22px 18px;
+    box-shadow:0 14px 34px rgba(0,0,0,.26);
+  }
+  .card h3{font-size:17.5px;margin-bottom:6px;display:flex;align-items:center;gap:9px;}
+  .card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0;}
+  .card .tag{
+    font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.06em;
+    padding:2px 7px;border-radius:5px;
+    color:var(--accent);background:rgba(79,156,249,.13);border:1px solid rgba(79,156,249,.28);
+  }
+  .card--warn{border-color:rgba(255,107,94,.36);background:linear-gradient(165deg,#22161a,#161016 70%);}
+  .card--warn h3{color:#ffb3ab;}
+  .card--ok{border-color:rgba(47,224,198,.32);}
+  .card--ok h3{color:#8df0e2;}
+
+  /* ================= 5. 代码块 ================= */
+  .code{
+    position:relative;
+    margin:12px 0;
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    background:var(--code-bg);
+    overflow:hidden;
+  }
+  .code__bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:8px 14px;
+    border-bottom:1px solid var(--line-soft);
+    background:rgba(255,255,255,.02);
+    font-family:Consolas,monospace;font-size:11.5px;color:#7d8fa8;letter-spacing:.05em;
+  }
+  .code pre{
+    margin:0;padding:14px 16px 16px;
+    overflow-x:auto;
+    font-family:Consolas,"JetBrains Mono",monospace;
+    font-size:13px;line-height:1.7;
+    color:#cfe0f5;
+    tab-size:2;
+  }
+  .code pre b{color:#8be9fd;font-weight:400;}      /* 标签/选择器 */
+  .code pre i{color:#8fbf7a;font-style:normal;}    /* 属性 */
+  .code pre em{color:#f5b642;font-style:normal;}   /* 值 */
+  .code pre u{color:#5c7189;text-decoration:none;}  /* 注释 */
+
+  /* ================= 6. 引入方式对照 ================= */
+  .method{
+    display:flex;flex-direction:column;gap:0;
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:var(--panel);
+  }
+  .method__head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:14px 18px;border-bottom:1px solid var(--line-soft);
+    background:rgba(255,255,255,.02);
+  }
+  .method__head h3{font-size:16px;margin:0;}
+  .method__body{padding:16px 18px 4px;}
+  .method__foot{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:12px 18px 14px;border-top:1px dashed var(--line-soft);
+    font-size:13.5px;color:var(--muted);
+  }
+  .btn-link{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 14px;border-radius:9px;
+    border:1px solid rgba(79,156,249,.45);
+    color:#bcdcff;text-decoration:none;font-size:13px;font-weight:600;
+    background:rgba(79,156,249,.08);
+    transition:.16s ease;
+  }
+  .btn-link:hover{background:rgba(79,156,249,.18);border-color:var(--accent);color:#e5f1ff;}
+  .pill{font-size:11.5px;padding:2px 9px;border-radius:999px;letter-spacing:.05em;}
+  .pill--best{color:#0c1a17;background:var(--accent-2);font-weight:700;}
+  .pill--mid{color:#2b1d05;background:var(--amber);font-weight:700;}
+  .pill--bad{color:#2a0f0c;background:var(--red);font-weight:700;}
+
+  .rank{display:flex;flex-direction:column;gap:8px;margin:6px 0 0;padding:0;list-style:none;counter-reset:r;}
+  .rank li{
+    display:flex;align-items:center;gap:12px;
+    padding:9px 13px;border:1px solid var(--line-soft);border-radius:10px;
+    background:rgba(255,255,255,.018);font-size:14px;
+  }
+  .rank li::before{
+    counter-increment:r;content:counter(r);
+    flex:0 0 22px;height:22px;line-height:22px;text-align:center;
+    border-radius:50%;background:rgba(79,156,249,.16);color:var(--accent);
+    font-family:Consolas,monospace;font-size:12px;font-weight:700;
+  }
+  .rank li:first-child{border-color:rgba(47,224,198,.4);background:rgba(47,224,198,.06);}
+  .rank small{margin-left:auto;color:var(--muted);font-family:Consolas,monospace;font-size:11.5px;white-space:nowrap;}
+
+  /* ================= 7. 选择器与优先级 ================= */
+  .sel-table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px;}
+  .sel-table th,.sel-table td{
+    padding:9px 12px;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .sel-table th{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase;}
+  .sel-table td code{background:rgba(255,255,255,.055);color:#d7e7fb;}
+  .sel-table tr:last-child td{border-bottom:0;}
+  .sel-table .w{white-space:nowrap;color:var(--accent-2);font-family:Consolas,monospace;font-size:12.5px;}
+
+  .weight-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;}
+  .weight{
+    flex:1 1 120px;padding:12px 14px;border-radius:11px;
+    border:1px solid var(--line);background:rgba(255,255,255,.02);
+  }
+  .weight b{display:block;font-size:20px;font-family:Consolas,monospace;color:var(--accent);}
+  .weight span{font-size:12.5px;color:var(--muted);}
+  .weight.hi b{color:var(--accent-2);}
+
+  .demo-box{
+    margin-top:6px;padding:18px;border-radius:12px;
+    border:1px dashed var(--line);
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.016) 0 10px,transparent 10px 20px);
+  }
+  #spec-demo{
+    padding:16px;border-radius:10px;font-weight:700;text-align:center;
+    transition:background .2s,color .2s;
+  }
+  .demo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--muted);}
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;color:#c7d6ea;font-size:13.5px;}
+  .switch input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer;}
+
+  /* ================= 8. 基础样式「素颜 vs 化妆」 ================= */
+  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:760px){ .before-after{grid-template-columns:1fr;} }
+  .ba{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);
+  }
+  .ba__tag{
+    padding:8px 14px;font-size:12px;letter-spacing:.08em;color:var(--muted);
+    border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02);
+    font-family:Consolas,monospace;
+  }
+  .ba__body{padding:16px;}
+  /* —— 素颜：只有浏览器默认样式 —— */
+  .raw p{margin:0 0 8px;font-size:15px;}
+  /* —— 化妆后：把任务要求的基础样式全用一遍 —— */
+  .styled{
+    padding:18px;
+    border-radius:12px;
+    background:linear-gradient(140deg,#16283f,#101a27 70%);
+    border:1px solid rgba(79,156,249,.3);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    font-family:"Georgia","Songti SC",serif;   /* 字体族切换 */
+    font-size:15px;                              /* 字号 */
+    line-height:1.95;                            /* 行高 */
+    color:#e9f2ff;                               /* 文字颜色 */
+    letter-spacing:.02em;
+    text-indent:2em;                             /* 首行缩进，中文排版的细节 */
+  }
+  .styled .lead-line{
+    font-size:12.5px;letter-spacing:.16em;color:var(--accent-2);
+    text-indent:0;text-transform:uppercase;margin-bottom:8px;
+  }
+  .styled h4{
+    font-family:"Microsoft YaHei",sans-serif;
+    font-size:17px;color:#fff;text-indent:0;margin:0 0 6px;
+    padding-left:11px;border-left:3px solid var(--amber);      /* 边框 */
+  }
+
+  .swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .sw{flex:1 1 84px;min-width:84px;}
+  .sw i{
+    display:block;height:44px;border-radius:9px;border:1px solid rgba(255,255,255,.12);
+  }
+  .sw span{
+    display:block;margin-top:5px;padding:2px 0;
+    font-family:Consolas,monospace;font-size:11px;color:#a9b8cc;
+    text-align:center;border-radius:5px;background:rgba(0,0,0,.35);
+  }
+
+  .prop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:14px 0 0;padding:0;list-style:none;}
+  @media (max-width:640px){ .prop-list{grid-template-columns:1fr;} }
+  .prop-list li{
+    display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+    padding:7px 11px;border-radius:8px;background:rgba(255,255,255,.025);
+    border:1px solid var(--line-soft);font-size:13px;
+  }
+  .prop-list code{background:none;padding:0;color:#a8d3ff;}
+  .prop-list span{color:var(--muted);font-size:12px;text-align:right;}
+
+  /* ================= 9. AI 辅助工作流 ================= */
+  .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 4px;}
+  @media (max-width:980px){ .flow{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .flow{grid-template-columns:1fr;} }
+  .flow__step{
+    position:relative;padding:14px 14px 12px;border-radius:12px;
+    border:1px solid var(--line);background:rgba(255,255,255,.022);
+  }
+  .flow__step::after{
+    content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);
+    color:var(--line);font-size:15px;
+  }
+  .flow__step:last-child::after{display:none;}
+  @media (max-width:980px){ .flow__step::after{display:none;} }
+  .flow__no{font-family:Consolas,monospace;font-size:11px;color:var(--accent-2);letter-spacing:.1em;}
+  .flow__step h4{font-size:14px;margin:4px 0 4px;}
+  .flow__step p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65;}
+
+  .prompt{
+    position:relative;margin:10px 0;
+    padding:16px 18px 14px;border-radius:12px;
+    border:1px solid rgba(245,182,66,.3);
+    background:linear-gradient(150deg,rgba(245,182,66,.07),rgba(245,182,66,.02));
+    font-family:Consolas,"Microsoft YaHei",monospace;font-size:13.5px;line-height:1.85;
+    color:#efe4c8;
+  }
+  .prompt::before{
+    content:"PROMPT";position:absolute;top:-9px;left:14px;
+    padding:1px 8px;border-radius:4px;
+    font-family:Consolas,monospace;font-size:10px;letter-spacing:.18em;
+    color:#2a1d04;background:var(--amber);font-weight:700;
+  }
+
+  .check{list-style:none;padding:0;margin:8px 0 0;}
+  .check li{position:relative;padding-left:28px;margin:8px 0;font-size:14.5px;}
+  .check li::before{
+    content:"✓";position:absolute;left:0;top:1px;
+    width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;
+    font-size:11px;font-weight:700;color:#06231e;background:var(--accent-2);
+  }
+
+  /* ================= 10. 任务清单 ================= */
+  .checklist{
+    display:grid;gap:9px;margin:16px 0 4px;padding:0;list-style:none;
+    counter-reset:item;
+  }
+  .checklist li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:12px 15px;border-radius:11px;
+    border:1px solid var(--line-soft);background:rgba(255,255,255,.018);
+    font-size:14.5px;
+  }
+  .checklist li::before{
+    counter-increment:item;content:counter(item);
+    flex:0 0 24px;height:24px;line-height:24px;border-radius:7px;text-align:center;
+    background:rgba(79,156,249,.15);color:var(--accent);
+    font-family:Consolas,monospace;font-size:12px;font-weight:700;
+  }
+
+  /* ================= 11. 页脚 + 上一页下一页 ================= */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    margin:46px 0 0;padding:30px 0 0;border-top:1px solid var(--line-soft);
+  }
+  @media (max-width:640px){ .pager{grid-template-columns:1fr;} }
+  .pager a{
+    display:block;padding:16px 18px;border-radius:12px;text-decoration:none;
+    border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);transition:.16s ease;
+  }
+  .pager a:hover{border-color:rgba(79,156,249,.55);background:#162232;color:#fff;}
+  .pager small{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;}
+  .pager b{font-size:15.5px;}
+  .pager .next{text-align:right;}
+
+  .foot{
+    max-width:var(--max);margin:30px auto 0;padding:22px 22px 40px;
+    color:#6f819a;font-size:12.5px;line-height:1.9;
+  }
+  .foot code{background:rgba(255,255,255,.05);color:#93a4bb;}
+  .foot b{color:#93a4bb;font-weight:600;}
+
+  @media (max-width:720px){
+    .hero{padding-top:36px;}
+    .sec{padding-top:34px;margin-top:28px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+  @media print{
+    body{background:#fff;color:#111;}
+    .code,.card,.method,.ba{border-color:#ccc;background:#fff;box-shadow:none;}
+    .toc,.btn-link,.pager{display:none;}
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- ============ 页首 ============ -->
+  <header class="hero">
+    <nav class="crumb" aria-label="面包屑">
+      <a href="../README.md">week2-training</a><span>/</span>
+      <a href="../README.md">任务对照</a><span>/</span>
+      <span aria-current="page">任务1 · CSS 入门</span>
+    </nav>
+
+    <span class="kicker">任务 1 / 共 4 个任务</span>
+    <h1>CSS 入门：<em>把结构，穿成样子</em></h1>
+    <p class="hero-desc">
+      上周我们用 HTML 搭出了个人简介页的“骨架”，但它还是浏览器默认的丑样子。
+      这一页解决三件事：<strong>样式放在哪（三种引入）</strong>、<strong>样式管到谁（选择器与优先级）</strong>、
+      <strong>怎么把它写好看（基础样式 + AI 辅助）</strong>。
+    </p>
+
+    <ul class="chips" aria-label="知识点">
+      <li>3 种引入方式</li>
+      <li>元素 / 类 / ID / 组合选择器</li>
+      <li>优先级 1000 &gt; 100 &gt; 10 &gt; 1</li>
+      <li>字体 · 颜色 · 行高 · 对齐</li>
+      <li>背景 · 边框</li>
+      <li>AI 生成 + 人工审阅</li>
+    </ul>
+
+    <div class="toc" aria-label="本页目录">
+      <b>目录</b>
+      <a href="#s1">① 三种引入方式</a>
+      <a href="#s2">② 选择器与优先级</a>
+      <a href="#s3">③ 常用基础样式</a>
+      <a href="#s4">④ AI 辅助工作流</a>
+      <a href="#s5">⑤ 本任务清单</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         1. 三种引入方式
+         ================================================================ -->
+    <section class="sec" id="s1" aria-labelledby="s1-title">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 id="s1-title">CSS 的三种引入方式</h2>
+      </div>
+      <p class="sec-desc">
+        同一个效果，三种写法。实训要求<strong>项目推荐用外部 CSS 文件</strong>，
+        下面每一张卡片都配了可运行的实例，点「打开实例」直接看。
+      </p>
+
+      <div class="grid g3">
+
+        <!-- ① 外部样式表 -->
+        <article class="method">
+          <div class="method__head">
+            <h3>① 外部样式表</h3>
+            <span class="pill pill--best">推荐</span>
+          </div>
+          <div class="method__body">
+            <p style="font-size:14px;color:var(--muted);">用一个 <code>&lt;link&gt;</code> 把独立的 <code>.css</code> 文件接进页面。结构、样式彻底分离，可被所有页面复用。</p>
+            <div class="code">
+              <div class="code__bar"><span>index.html</span><span>&lt;head&gt;</span></div>
+              <pre><u>&lt;!-- 关键就这一行 --&gt;</u>
+<b>&lt;link</b> <i>rel</i>=<em>"stylesheet"</em> <i>href</i>=<em>"base.css"</em><b>&gt;</b></pre>
+            </div>
+            <div class="code">
+              <div class="code__bar"><span>base.css</span><span>样式单独成文件</span></div>
+              <pre><b>body</b> { <i>background</i>: <em>#0b0f16</em>; }</pre>
+            </div>
+          </div>
+          <div class="method__foot">
+            <span>多页面共用 · 缓存友好 · 最好维护</span>
+            <a class="btn-link" href="demo/external.html">打开实例 ↗</a>
+          </div>
+        </article>
+
+        <!-- ② 内部样式表 -->
+        <article class="method">
+          <div class="method__head">
+            <h3>② 内部样式表</h3>
+            <span class="pill pill--mid">单页微调</span>
+          </div>
+          <div class="method__body">
+            <p style="font-size:14px;color:var(--muted);">在 <code>&lt;head&gt;</code> 里写 <code>&lt;style&gt;</code> 块，只作用于当前这个页面。</p>
+            <div class="code">
+              <div class="code__bar"><span>page.html</span><span>&lt;head&gt;</span></div>
+              <pre><b>&lt;style&gt;</b>
+  <b>body</b> { <i>background</i>: <em>#0b0f16</em>; }
+  <b>.card</b> { <i>border-radius</i>: <em>16px</em>; }
+<b>&lt;/style&gt;</b></pre>
+            </div>
+          </div>
+          <div class="method__foot">
+            <span>单页原型 / 邮件模板 / 临时试验</span>
+            <a class="btn-link" href="demo/internal.html">打开实例 ↗</a>
+          </div>
+        </article>
+
+        <!-- ③ 行内样式 -->
+        <article class="method">
+          <div class="method__head">
+            <h3>③ 行内样式</h3>
+            <span class="pill pill--bad">慎用</span>
+          </div>
+          <div class="method__body">
+            <p style="font-size:14px;color:var(--muted);">样式直接写在标签的 <code>style=""</code> 上，优先级最高，但把结构和表现揉在一起。</p>
+            <div class="code">
+              <div class="code__bar"><span>page.html</span><span>直接写元素上</span></div>
+              <pre><b>&lt;p</b> <i>style</i>=<em>"color: #4f9cf9; font-size: 14px;"</em><b>&gt;</b>
+  一段蓝色的字
+<b>&lt;/p&gt;</b></pre>
+            </div>
+          </div>
+          <div class="method__foot">
+            <span>只在临时调试 / JS 动态改样式时用</span>
+            <a class="btn-link" href="demo/inline.html">打开实例 ↗</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="card card--warn" style="margin-top:16px;">
+        <h3><span class="tag">易错点</span>什么时候会被“样式不生效”坑到？</h3>
+        <ul>
+          <li><code>href</code> 路径写错：<code>base.css</code> 和 HTML 不在同一层时要用相对路径（<code>../css/base.css</code>）。</li>
+          <li>选择器优先级被别处的样式压过了（下一节讲）。</li>
+          <li>属性名拼错：<code>backgroud</code>、<code>font-weigth</code>——浏览器会<strong>静默忽略</strong>，不报错。</li>
+        </ul>
+        <p style="margin-top:8px;"><strong>排查口诀：</strong>DevTools → Elements → 右侧 Styles 面板，被划掉的属性就是被覆盖的。</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. 选择器与优先级
+         ================================================================ -->
+    <section class="sec" id="s2" aria-labelledby="s2-title">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 id="s2-title">基础选择器与优先级</h2>
+      </div>
+      <p class="sec-desc">
+        选择器回答「这条规则管到谁」。几条规则同时抢同一个元素时，比的是<strong>权重（specificity）</strong>，
+        不是谁写得靠下——虽然源码顺序只在权重相同时才决定胜负。
+      </p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3><span class="tag">语法</span>四类基础选择器</h3>
+          <table class="sel-table">
+            <thead>
+              <tr><th>写法</th><th>含义</th><th>权重</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>p</code></td><td>元素（标签）选择器，选中所有 <code>&lt;p&gt;</code></td><td class="w">0,0,1</td></tr>
+              <tr><td><code>.card</code></td><td>类选择器，选中 <code>class="card"</code></td><td class="w">0,1,0</td></tr>
+              <tr><td><code>#app</code></td><td>ID 选择器，选中 <code>id="app"</code>（页面中应唯一）</td><td class="w">1,0,0</td></tr>
+              <tr><td><code>nav a</code></td><td>后代组合：nav 里面所有的 a</td><td class="w">0,0,2</td></tr>
+              <tr><td><code>.card .tag</code></td><td>后代组合：.card 里的 .tag</td><td class="w">0,2,0</td></tr>
+              <tr><td><code>.card:hover</code></td><td>伪类：鼠标悬停时</td><td class="w">0,2,0</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:13px;color:var(--muted);margin:10px 0 0;">
+            组合选择器还有：子代 <code>&gt;</code>、相邻兄弟 <code>+</code>、通用兄弟 <code>~</code>，权重按「各部分相加」算。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3><span class="tag">比大小</span>优先级从高到低</h3>
+          <div class="weight-bar" aria-hidden="true">
+            <div class="weight hi"><b>1000</b><span>!important</span></div>
+            <div class="weight hi"><b>100</b><span>ID #id</span></div>
+            <div class="weight"><b>10</b><span>类 / 属性 / 伪类</span></div>
+            <div class="weight"><b>1</b><span>元素 / 伪元素</span></div>
+          </div>
+          <ul class="rank">
+            <li>!important 声明<small>∞</small></li>
+            <li>行内 style=""<small>1000</small></li>
+            <li>ID 选择器<small>100</small></li>
+            <li>类 / 伪类 / 属性<small>10</small></li>
+            <li>元素 / 伪元素<small>1</small></li>
+            <li>通配符 * / 继承<small>0</small></li>
+          </ul>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px;">
+            数值只是方便记忆的类比，真实规则是<strong>逐位比较</strong>（ID 位 → 类位 → 元素位），
+            例如 <code>1,0,0</code> 永远赢 <code>0,99,99</code>。权重相同才看<strong>谁写在后面</strong>。
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3><span class="tag">动手</span>优先级实验：同一段文字，谁说了算？</h3>
+        <p style="font-size:14.5px;color:var(--muted);">
+          下面这段文字同时被「元素选择器」「类选择器」「ID 选择器」命中。
+          勾选 <code>!important</code> 看它怎么一脚踹翻 ID 选择器。
+        </p>
+        <div class="demo-box">
+          <p id="spec-demo" class="spec-demo-class">我是 #spec-demo（ID 选择器，权重 100）</p>
+        </div>
+        <div class="demo-actions">
+          <label class="switch">
+            <input type="checkbox" id="imp-check">
+            给 <code>.spec-demo-class</code> 加 <code>!important</code>（权重 ∞）
+          </label>
+        </div>
+        <div class="code">
+          <div class="code__bar"><span>本页真实生效的三条规则</span><span>style 标签</span></div>
+          <pre><u>/* 元素选择器 */</u>       <b>p</b>               { <i>background</i>: <em>#1f2a3a</em>; <i>color</i>: <em>#ffffff</em>; }  <u>/* 权重 1 */</u>
+<u>/* 类选择器 */</u>        <b>.spec-demo-class</b> { <i>background</i>: <em>#1d3a2e</em>; <i>color</i>: <em>#8bf0c0</em>; }  <u>/* 权重 10 */</u>
+<u>/* ID 选择器 */</u>       <b>#spec-demo</b>        { <i>background</i>: <em>#3a1f26</em>; <i>color</i>: <em>#ffb0a8</em>; }  <u>/* 权重 100 ✓ 胜出 */</u></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. 常用基础样式
+         ================================================================ -->
+    <section class="sec" id="s3" aria-labelledby="s3-title">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 id="s3-title">常用基础样式：素颜 → 化妆</h2>
+      </div>
+      <p class="sec-desc">
+        任务是「给上周的个人简介页加 CSS」。先想清楚要动哪些属性，再动手。
+        左边是纯 HTML 的默认长相，右边是同一段文字加上字体、字号、行高、颜色、背景、边框之后的结果。
+      </p>
+
+      <div class="before-after">
+        <div class="ba">
+          <div class="ba__tag">BEFORE · 只有 HTML</div>
+          <div class="ba__body raw">
+            <p>个人简介</p>
+            <p>18 岁，湖南人，住在广东，爱看赛车。从排位赛到深夜的耐力赛，只要有引擎声就挪不开眼。</p>
+            <p># 赛车　# 速度　# 赛道</p>
+          </div>
+        </div>
+        <div class="ba">
+          <div class="ba__tag">AFTER · 加上基础样式</div>
+          <div class="ba__body">
+            <div class="styled">
+              <div class="lead-line">Profile / No.18</div>
+              <h4>个人简介</h4>
+              <p>18 岁，湖南人，住在广东，爱看赛车。从排位赛到深夜的耐力赛，只要有引擎声就挪不开眼。</p>
+              <p style="text-indent:0;color:#93a4bb;"># 赛车　# 速度　# 赛道</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px;">
+        <div class="card">
+          <h3><span class="tag">速查</span>任务要求掌握的属性</h3>
+          <ul class="prop-list">
+            <li><code>font-family</code><span>字体族</span></li>
+            <li><code>font-size</code><span>字号</span></li>
+            <li><code>font-weight</code><span>字重</span></li>
+            <li><code>color</code><span>文字颜色</span></li>
+            <li><code>line-height</code><span>行高</span></li>
+            <li><code>text-align</code><span>对齐</span></li>
+            <li><code>letter-spacing</code><span>字间距</span></li>
+            <li><code>background</code><span>背景（色/图/渐变）</span></li>
+            <li><code>border</code><span>边框</span></li>
+            <li><code>border-radius</code><span>圆角</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><span class="tag">配色</span>这套页面的色板</h3>
+          <p style="font-size:14px;color:var(--muted);">用 CSS 变量 <code>var(--accent)</code> 管理，改一处全站变。</p>
+          <div class="swatches">
+            <div class="sw"><i style="background:#0a0e15;"></i><span>#0a0e15</span></div>
+            <div class="sw"><i style="background:#121a26;"></i><span>#121a26</span></div>
+            <div class="sw"><i style="background:#4f9cf9;"></i><span>#4f9cf9</span></div>
+            <div class="sw"><i style="background:#2fe0c6;"></i><span>#2fe0c6</span></div>
+            <div class="sw"><i style="background:#f5b642;"></i><span>#f5b642</span></div>
+            <div class="sw"><i style="background:#e8eef7;"></i><span>#e8eef7</span></div>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span>定义一次</span><span>:root</span></div>
+            <pre><b>:root</b> {
+  <i>--accent</i>: <em>#4f9cf9</em>;   <u>/* 全站主色 */</u>
+  <i>--ink</i>:    <em>#e8eef7</em>;   <u>/* 正文颜色 */</u>
+}
+<b>a</b> { <i>color</i>: <b>var</b>(--accent); }</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--ok" style="margin-top:16px;">
+        <h3><span class="tag">动手</span>把上周的个人简介页升级一下</h3>
+        <ol>
+          <li>先备份上周的 HTML（或用 git 新建分支）。</li>
+          <li>新建 <code>style.css</code>，在 <code>&lt;head&gt;</code> 里 <code>&lt;link&gt;</code> 进来。</li>
+          <li>按照「背景 → 字体 → 间距 → 细节」的顺序写，不要一开始就抠按钮阴影。</li>
+          <li>每改完一块，<strong>存盘 → 刷新页面 → DevTools 看一眼</strong>，小步验证。</li>
+          <li>全部满意后，<code>git add .</code> + <code>git commit -m "feat: 个人简介页添加 CSS 美化"</code>。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. AI 辅助工作流
+         ================================================================ -->
+    <section class="sec" id="s4" aria-labelledby="s4-title">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2 id="s4-title">AI 辅助：会提问，更要会审查</h2>
+      </div>
+      <p class="sec-desc">
+        任务 1 的 AI 辅助要求是：<strong>使用 Coding Agent 根据需求生成 CSS，人工审阅并微调代码</strong>。
+        AI 是加速器，不是代写——审查这一步才是你的分。
+      </p>
+
+      <div class="flow">
+        <div class="flow__step">
+          <div class="flow__no">STEP 1</div>
+          <h4>说清需求</h4>
+          <p>页面用途、想表达的气质、配色倾向、必须有的元素。</p>
+        </div>
+        <div class="flow__step">
+          <div class="flow__no">STEP 2</div>
+          <h4>限定范围</h4>
+          <p>「只改 style.css，不要动 HTML 结构和 class 名」。</p>
+        </div>
+        <div class="flow__step">
+          <div class="flow__no">STEP 3</div>
+          <h4>拿到草稿</h4>
+          <p>先整体跑起来看效果，别急着逐行读完。</p>
+        </div>
+        <div class="flow__step">
+          <div class="flow__no">STEP 4</div>
+          <h4>人工审阅</h4>
+          <p>按下面的清单逐项过，找出不合理、不必要、不兼容的地方。</p>
+        </div>
+        <div class="flow__step">
+          <div class="flow__no">STEP 5</div>
+          <h4>微调提交</h4>
+          <p>改成自己的口味，commit 时写清「AI 生成 + 人工调整了哪里」。</p>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:18px;">
+        <div class="card">
+          <h3><span class="tag">可复制</span>一个还算好用的提示词</h3>
+          <div class="prompt">
+            你是一名前端工程师。请为我的个人简介页写 CSS，要求：<br>
+            1. 只输出一个 style.css 的内容，不要改我的 HTML 结构；<br>
+            2. 页面是深色风格，主色 #4f9cf9，辅助色 #2fe0c6；<br>
+            3. 使用 CSS 变量管理颜色，字体优先用系统中文字体；<br>
+            4. 每段 CSS 写一行中文注释说明它在管什么；<br>
+            5. 不要引入任何外部框架或 CDN。
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px;">
+            需求越具体，返工越少。<strong>「好看一点」不是需求，「深色 + 蓝色强调 + 系统中文字体」才是。</strong>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3><span class="tag">审查清单</span>AI 给的 CSS 要过这五关</h3>
+          <ul class="check">
+            <li>选择器有没有写得太宽？比如直接 <code>*{...}</code> 或 <code>div{...}</code> 影响全站。</li>
+            <li>颜色值是不是硬编码散落各处？应该收进 <code>:root</code> 变量。</li>
+            <li>字号 / 间距是不是随手写的魔法数？有没有形成一套比例。</li>
+            <li>有没有引入外部字体或 CDN？离线能不能正常显示。</li>
+            <li>窗口缩到手机宽度时，布局会不会挤成一团。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3><span class="tag">真实案例</span>本页被 AI 坑过的地方（以及怎么修的）</h3>
+        <table class="sel-table">
+          <thead><tr><th>现象</th><th>原因</th><th>修法</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>ID 选择器的颜色怎么都盖不掉</td>
+              <td>类选择器后面被 AI 顺手加了 <code>!important</code></td>
+              <td>删掉 <code>!important</code>，改用权重正常的方式覆盖</td>
+            </tr>
+            <tr>
+              <td>两张卡片高度不一样，底部参差</td>
+              <td>没用 Flex/Grid，父容器高度由内容撑开</td>
+              <td>父容器 <code>display:grid</code> + <code>align-items:stretch</code>（默认值）</td>
+            </tr>
+            <tr>
+              <td>中文标题行距太挤</td>
+              <td>只设了 <code>font-size</code>，行高沿用默认 1.2</td>
+              <td>标题 <code>line-height:1.3</code>，正文 <code>1.7 ~ 1.8</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. 本任务清单
+         ================================================================ -->
+    <section class="sec" id="s5" aria-labelledby="s5-title">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2 id="s5-title">本任务完成清单</h2>
+      </div>
+      <p class="sec-desc">做完打勾。全部勾上，任务 1 就算真正过关了（不是“页面能开就算完”）。</p>
+
+      <ol class="checklist">
+        <li>能说出三种引入方式各自写在哪个位置，并各写出一个最小可运行例子。</li>
+        <li>能解释为什么项目里推荐外部样式表（复用、缓存、维护）。</li>
+        <li>会写元素、类、ID、后代四种选择器，并算出一个组合选择器的权重。</li>
+        <li>能用一句话说清 <code>!important</code> 为什么不该滥用。</li>
+        <li>会给页面设置字体、字号、行高、颜色、对齐、背景、边框、圆角。</li>
+        <li>上周的个人简介页已经接入外部 CSS，并肉眼可见地变好看了。</li>
+        <li>用过一次 AI 生成 CSS，并按审查清单改出了自己的版本。</li>
+        <li>这次改动已经 <code>git commit</code>，提交信息符合 <code>feat:</code> 格式。</li>
+      </ol>
+
+      <nav class="pager" aria-label="翻页">
+        <a href="../README.md">
+          <small>← 返回</small>
+          <b>仓库首页 · 任务对照表</b>
+        </a>
+        <a class="next" href="../02-box-model/card-before.html">
+          <small>下一任务 →</small>
+          <b>任务 2 · 盒模型：先看看这个坏掉的卡片</b>
+        </a>
+      </nav>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p><b>任务 1 · CSS 入门</b>　·　开发者工作室第二周实训　·　唐泽鹏</p>
+    <p>参考资料：<a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS" target="_blank" rel="noopener">MDN · CSS 权威参考</a>　·　本页所有样式手写，无外部依赖。</p>
+    <p>提示：按住 <code>Ctrl</code> + 点击 <code>demo/</code> 里的链接可以在新标签页对比三种引入方式。</p>
+  </footer>
+
+</div>
+
+<script>
+  /* 只做一件事：切换 .spec-demo-class 上的 !important，演示权重变化 */
+  (function () {
+    var box = document.getElementById('spec-demo');
+    var check = document.getElementById('imp-check');
+    if (!box || !check) return;
+
+    /* 三条规则按 元素 → 类 → ID 的源码顺序注入（越靠后权重越高） */
+    var dyn = document.createElement('style');
+    document.head.appendChild(dyn);
+
+    var ELEMENT_RULE = 'p { background: #1f2a3a; color: #ffffff; padding: 16px; border-radius: 10px; text-align: center; font-weight: 700; }';
+    var CLASS_RULE   = '.spec-demo-class { background: #1d3a2e; color: #8bf0c0; }';
+    var ID_RULE      = '#spec-demo { background: #3a1f26; color: #ffb0a8; }';
+
+    function render() {
+      var clsRule = check.checked
+        ? CLASS_RULE.replace('; }', ' !important; }')   // 加上 !important，权重变 ∞
+        : CLASS_RULE;
+      dyn.textContent = ELEMENT_RULE + clsRule + ID_RULE;
+      box.textContent = check.checked
+        ? '我是 #spec-demo，但 .spec-demo-class 加了 !important，被它反超'
+        : '我是 #spec-demo（ID 选择器，权重 100）';
+    }
+
+    check.addEventListener('change', render);
+    render();
+  })();
+</script>
+</body>
+</html>

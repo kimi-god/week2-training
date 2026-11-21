@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>引入方式②：内部样式表 | CSS 入门</title>
+
+  <!-- ============================================================
+       引入方式②：内部样式表
+       在 <head> 里写一个 <style> 块，CSS 只作用于当前这个 HTML 文件。
+       适合「单个页面想自己带一点专属样式」的场景（比如本页）。
+       ============================================================ -->
+  <style>
+    :root {
+      --bg: #0b0f16;
+      --card: #141b27;
+      --line: #24344b;
+      --ink: #e8eef7;
+      --muted: #93a4bb;
+      --accent: #4f9cf9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
+      background: radial-gradient(1200px 600px at 15% -10%, #18243a 0%, var(--bg) 60%);
+    }
+
+    .site-head { max-width: 760px; margin: 0 auto 22px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1px solid rgba(79, 156, 249, .45);
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      color: var(--accent);
+    }
+
+    h1 { margin: 12px 0 6px; font-size: 34px; line-height: 1.25; }
+
+    .lead { margin: 0; color: var(--muted); font-size: 15px; }
+
+    code {
+      font-family: Consolas, monospace;
+      font-size: .92em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(79, 156, 249, .14);
+      color: #9ecbff;
+    }
+
+    .card {
+      max-width: 760px;
+      margin: 0 auto 18px;
+      padding: 26px 28px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(160deg, #17202e, var(--card) 55%);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .38);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag {
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: #b9c8dc;
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .tag--accent {
+      border-color: rgba(79, 156, 249, .55);
+      background: rgba(79, 156, 249, .14);
+      color: #a9d1ff;
+    }
+
+    .hint {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-head">
+    <span class="badge">引入方式 ②</span>
+    <h1>内部样式表</h1>
+    <p class="lead">CSS 写在当前文件 <code>&lt;head&gt;</code> 的 <code>&lt;style&gt;</code> 里，只影响本页。</p>
+  </header>
+
+  <main class="card">
+    <h2>优点与代价</h2>
+    <p>优点：单文件、不用多看一个文件，页面专属样式不会被别的页面误用。</p>
+    <p>代价：<strong>不可复用</strong>。如果 10 个页面都要同一套样式，就要复制 10 份，改一个颜色要改 10 处——这正是外部样式表存在的理由。</p>
+    <ul class="tag-list">
+      <li class="tag">单页</li>
+      <li class="tag"><code>&lt;style&gt;</code></li>
+      <li class="tag tag--accent">适合：页面专属微调</li>
+    </ul>
+  </main>
+
+  <footer class="hint">
+    <p>适用场景：单页原型、邮件 HTML、想快速试一段样式又不想新建文件时。</p>
+  </footer>
+</body>
+</html>

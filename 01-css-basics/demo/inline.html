@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>引入方式③：行内样式 | CSS 入门</title>
+
+  <!-- ============================================================
+       引入方式③：行内样式（inline style）
+       直接写在标签的 style 属性里。优先级高于外部/内部样式表，
+       但和结构混在一起，难维护、不可复用，只建议做临时调试。
+       这里刻意「一行 CSS 文件都不引入」，页面却仍然好看——
+       全靠元素身上的 style=""。
+       ============================================================ -->
+</head>
+
+<body style="margin:0;padding:40px 20px;min-height:100vh;font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;font-size:16px;line-height:1.75;color:#e8eef7;background:radial-gradient(1200px 600px at 50% -10%,#18243a 0%,#0b0f16 60%);">
+
+  <header style="max-width:760px;margin:0 auto 22px;">
+    <span style="display:inline-block;padding:3px 10px;border:1px solid rgba(79,156,249,.45);border-radius:999px;font-size:12px;letter-spacing:.08em;color:#4f9cf9;">引入方式 ③</span>
+    <h1 style="margin:12px 0 6px;font-size:34px;line-height:1.25;">行内样式</h1>
+    <p style="margin:0;color:#93a4bb;font-size:15px;">样式写在标签的 <code style="font-family:Consolas,monospace;padding:1px 6px;border-radius:5px;background:rgba(79,156,249,.14);color:#9ecbff;">style=""</code> 属性里，优先级最高。</p>
+  </header>
+
+  <main style="max-width:760px;margin:0 auto 18px;padding:26px 28px;border:1px solid #24344b;border-radius:16px;background:linear-gradient(160deg,#17202e,#141b27 55%);box-shadow:0 18px 44px rgba(0,0,0,.38);">
+    <h2 style="margin:0 0 8px;font-size:21px;color:#f4f8ff;">能用，但别滥用</h2>
+    <p style="margin:0 0 10px;">行内样式的权重很高，会「压过」外部样式表。临时调一下很爽，一旦页面多起来就是灾难。</p>
+    <ul style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;padding:0;list-style:none;">
+      <li style="padding:5px 12px;border:1px solid #24344b;border-radius:999px;font-size:13px;color:#b9c8dc;background:rgba(255,255,255,.03);">结构耦合</li>
+      <li style="padding:5px 12px;border:1px solid #24344b;border-radius:999px;font-size:13px;color:#b9c8dc;background:rgba(255,255,255,.03);">不可复用</li>
+      <li style="padding:5px 12px;border:1px solid rgba(79,156,249,.55);border-radius:999px;font-size:13px;color:#a9d1ff;background:rgba(79,156,249,.14);">适合：临时调试</li>
+    </ul>
+  </main>
+
+  <footer style="max-width:760px;margin:0 auto;color:#93a4bb;font-size:13.5px;">
+    <p>想一想：如果这页重复 20 次，改一次主题色要搜多少个 <code style="font-family:Consolas,monospace;">style=</code>？</p>
+  </footer>
+</body>
+</html>
