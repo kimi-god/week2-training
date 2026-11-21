@@ -4,7 +4,11 @@
 >
 > 本仓库对应实训任务的 **任务 1 ~ 任务 4**，所有网页均为纯 HTML / CSS 手写，**零外部依赖、零构建**，克隆后双击即可打开。
 
-![个人作品集预览](docs/screenshots/portfolio-desktop.png)
+![个人作品集预览（桌面）](docs/screenshots/portfolio-desktop.png)
+
+<p align="center">
+  <img src="docs/screenshots/portfolio-mobile.png" alt="个人作品集预览（手机 390px 视口）" width="300">
+</p>
 
 ---
 
@@ -33,19 +37,25 @@ week2-training/                    ← 第二周实训仓库（本目录，独�
 │       └── box-demo.html          ←  交互式盒模型演示（可实时调 padding/border/margin/box-sizing）
 │
 ├── 03-git-guide/                  ← 任务 3：熟悉 git 基本使用
-│   └── README.md                  ←  仓库规划、提交规范、.gitignore、常用命令速查、每周流程
+│   ├── README.md                  ←  仓库规划、提交规范、.gitignore、常用命令速查、每周流程
+│   └── 示例仓库/                  ←  照着实训文档的目录规划搭的静态骨架（可 git init 练手）
+│       ├── README.md
+│       ├── .gitignore
+│       ├── 01-C语言基础/ … 07-竞赛项目/
+│       └── Notes/
 │
 ├── 04-portfolio/                  ← 任务 4：综合实战 · 个人作品集页
-│   ├── README.md                  ←  需求对照、技术要点、如何改成你自己的
-│   ├── index.html                 ←  语义化结构（header / nav / main / section / footer）
-│   ├── style.css                  ←  外部 CSS：变量、Flex 布局、响应式
+│   ├── README.md                  ←  需求对照、技术要点、调试记录、如何改成你自己的
+│   ├── index.html                 ←  语义化结构（header / nav / main / section / article / aside / footer）
+│   ├── style.css                  ←  外部 CSS：变量、Flex 布局、三档响应式
 │   └── assets/
-│       └── avatar.svg             ←  头像占位图（纯矢量，可直接替换成自己的照片）
+│       ├── avatar.svg             ←  头像占位图（纯矢量，可直接替换成自己的照片）
+│       └── proj-*.svg             ←  四个项目卡片的缩略图
 │
 ├── docs/
-│   └── screenshots/               ←  各页面渲染截图（用 Chrome 无头导出的实拍）
+│   └── screenshots/               ←  各页面渲染截图（Chrome 无头导出，桌面 + 手机视口）
 └── tools/
-    └── shot.mjs                   ←  本地截图小脚本（可选，需要 Node ≥ 18）
+    └── shot.mjs                   ←  截图脚本（Node ≥ 21，用 CDP 精确控制视口）
 ```
 
 ---
