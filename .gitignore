@@ -37,3 +37,6 @@ config.local.*
 ~$*
 *.tmp
 *.swp
+
+# 截图脚本的临时浏览器配置
+.chrome-shot-profile/

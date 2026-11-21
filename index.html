@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第二周实训 · CSS 与 Git | 唐泽鹏</title>
+  <meta name="description" content="开发者工作室第二周实训：CSS 入门、盒模型、Git 指南、个人作品集页。">
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#list">跳到任务列表</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="brand">week2-training</span>
+      <nav aria-label="站内链接">
+        <a href="https://github.com/kimi-god/week2-training">GitHub 仓库</a>
+        <a href="04-portfolio/">作品集页 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">开发者工作室 · 第二周实训</p>
+      <h1>
+        从「会写 HTML」到<br>
+        <em>能把页面收拾干净</em>
+      </h1>
+      <p class="lead">
+        四个任务：先认识 CSS 的三种引入与选择器优先级，再搞懂盒模型那四层结构，
+        然后用 Git 把每一步都留下来，最后拼成一个完整的个人作品集页。
+        全部纯 HTML / CSS 手写，零依赖、零构建。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="04-portfolio/">看作品集页</a>
+        <a class="btn btn-ghost" href="01-css-basics/">从任务 1 开始</a>
+      </div>
+    </section>
+
+    <section class="list wrap" id="list" aria-labelledby="list-title">
+      <h2 id="list-title" class="sr-only">任务列表</h2>
+
+      <ol class="cards">
+        <li class="card">
+          <span class="num">01</span>
+          <div class="card-body">
+            <h3><a href="01-css-basics/">CSS 入门</a></h3>
+            <p>三种引入方式的可运行对照、选择器权重表、能亲手勾 <code>!important</code> 的优先级实验。</p>
+            <ul class="tags"><li>外部样式表</li><li>优先级</li><li>基础样式</li></ul>
+          </div>
+        </li>
+
+        <li class="card">
+          <span class="num">02</span>
+          <div class="card-body">
+            <h3><a href="02-box-model/">CSS 盒模型</a></h3>
+            <p>一张故意写坏的卡片 → 修好的同一张卡片；外加一个拖滑块实时看四层结构的交互演示。</p>
+            <ul class="tags"><li>box-sizing</li><li>margin 塌陷</li><li>DevTools</li></ul>
+          </div>
+        </li>
+
+        <li class="card">
+          <span class="num">03</span>
+          <div class="card-body">
+            <h3><a href="03-git-guide/">Git 基本使用</a></h3>
+            <p>仓库目录怎么规划、提交信息怎么写成 feat / fix / docs、<code>.gitignore</code> 该忽略什么。</p>
+            <ul class="tags"><li>提交规范</li><li>示例仓库</li><li>.gitignore</li></ul>
+          </div>
+        </li>
+
+        <li class="card">
+          <span class="num">04</span>
+          <div class="card-body">
+            <h3><a href="04-portfolio/">个人作品集页</a></h3>
+            <p>语义化标签搭骨架，Flex 做布局，三档响应式。窗口缩到 390px 宽也不会横向溢出。</p>
+            <ul class="tags"><li>Flex</li><li>语义化</li><li>响应式</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="shots wrap" aria-labelledby="shots-title">
+      <h2 id="shots-title">页面实拍</h2>
+      <p class="sub">下面这些图不是设计稿，是 Chrome 无头模式真实渲染导出的截图。</p>
+      <div class="shot-grid">
+        <figure>
+          <img src="docs/screenshots/portfolio-desktop.png" alt="个人作品集页（桌面 1280px 视口）" loading="lazy">
+          <figcaption>作品集页 · 桌面 1280px</figcaption>
+        </figure>
+        <figure>
+          <img src="docs/screenshots/box-demo.png" alt="任务 2 交互式盒模型演示" loading="lazy">
+          <figcaption>任务 2 · 盒模型演示</figcaption>
+        </figure>
+        <figure>
+          <img src="docs/screenshots/box-card-before.png" alt="任务 2 修复前的卡片：宽度溢出与 margin 塌陷" loading="lazy">
+          <figcaption>任务 2 · 修复前（故意写坏）</figcaption>
+        </figure>
+      </div>
+
+      <p class="more">
+        完整截图还有 <a href="01-css-basics/">任务 1 教学页</a>、
+        <a href="02-box-model/card-after.html">修复后的卡片</a>，
+        或直接看 <a href="https://github.com/kimi-god/week2-training/tree/main/docs/screenshots">docs/screenshots</a>。
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>唐泽鹏 · 软件工程 2026 级</p>
+    <p><a href="https://github.com/kimi-god/week2-training">github.com/kimi-god/week2-training</a></p>
+  </footer>
+</body>
+</html>

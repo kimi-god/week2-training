@@ -4,6 +4,9 @@
 >
 > 本仓库对应实训任务的 **任务 1 ~ 任务 4**，所有网页均为纯 HTML / CSS 手写，**零外部依赖、零构建**，克隆后双击即可打开。
 
+**🔗 在线预览：<https://kimi-god.github.io/week2-training/>**
+（GitHub Pages 托管，手机电脑都能直接打开，不用下载）
+
 ![个人作品集预览（桌面）](docs/screenshots/portfolio-desktop.png)
 
 <p align="center">
