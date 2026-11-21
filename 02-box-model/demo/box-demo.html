@@ -121,7 +121,7 @@
     position:relative;
     min-height:480px;
     display:grid;place-items:center;
-    padding:28px;
+    padding:44px;
     border-radius:12px;
     background:
       linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 100% 24px,
@@ -148,9 +148,8 @@
     outline:1px dashed rgba(199,142,232,.6);
   }
   .box-border{
-    background:transparent;          /* 边框环用纯色描边画出来 */
-    border:0 solid #e8a63c;
-    box-sizing:border-box;
+    background:transparent;   /* 边框环用 box-shadow 画，不占内容尺寸 */
+    border:0;
   }
   .box-padding{
     background:
@@ -167,7 +166,7 @@
 
   /* 高亮（滑块 focus / hover 时点亮对应层） */
   .hl-padding .box-padding{background:repeating-linear-gradient(-45deg, rgba(143,191,122,.5) 0 8px, rgba(143,191,122,.2) 8px 16px);}
-  .hl-border  .box-border {border-color:#ffc767;}
+  .hl-border  .box-border {--ring:#ffc767;}
   .hl-margin  .box-margin {background:repeating-linear-gradient(45deg, rgba(199,142,232,.44) 0 8px, rgba(199,142,232,.16) 8px 16px);}
   .hl-content .box-content{background:linear-gradient(160deg,#2b5da0,#1d3f70 70%);}
 
@@ -249,7 +248,7 @@
     <div>
       <nav class="crumb">
         <a href="../README.md">week2-training</a><span>/</span>
-        <a href="card-before.html">任务2</a><span>/</span>
+        <a href="../card-before.html">任务2</a><span>/</span>
         <span>盒模型演示</span>
       </nav>
       <h1>盒模型，动手调一调就懂了</h1>
@@ -410,7 +409,7 @@ box-sizing: content-box;</pre>
 
   <footer class="foot">
     <p><b>任务 2 · 交互式盒模型演示</b>　·　尺寸计算由 JS 完成，所有数值都能在 DevTools 的 Elements → Computed 里核对。</p>
-    <p>下一步：看 <a href="card-before.html">card-before.html</a>（故意写坏）与 <a href="card-after.html">card-after.html</a>（修复后）。</p>
+    <p>下一步：看 <a href="../card-before.html">card-before.html</a>（故意写坏）与 <a href="../card-after.html">card-after.html</a>（修复后）。</p>
   </footer>
 
 </div>
@@ -517,7 +516,7 @@ box-sizing: content-box;</pre>
 
     mBorder.style.width = r.outerW + 'px';
     mBorder.style.height = r.outerH + 'px';
-    mBorder.style.borderWidth = b + 'px';
+    mBorder.style.boxShadow = b > 0 ? '0 0 0 ' + b + 'px var(--ring, #e8a63c)' : 'none';
     mBorder.style.padding = 0;
     mBorder.style.background = 'transparent';
 
