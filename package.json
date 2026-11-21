@@ -1,0 +1,12 @@
+{
+  "name": "week2-training",
+  "version": "1.0.0",
+  "private": true,
+  "description": "开发者工作室第二周实训：CSS 入门 / 盒模型 / git 基本使用 / 个人作品集页",
+  "scripts": {
+    "serve": "python -m http.server 5173",
+    "shot": "node tools/shot.mjs"
+  },
+  "keywords": ["css", "flexbox", "box-model", "git"],
+  "license": "MIT"
+}
