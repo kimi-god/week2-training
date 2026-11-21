@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务2 · CSS 盒模型 | 开发者工作室第二周实训</title>
+  <meta name="description" content="盒模型四要素、标准盒与怪异盒、margin 塌陷，用一张坏卡片和一张修好的卡片讲清楚。">
+  <link rel="stylesheet" href="../index.css">
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../">week2-training</a>
+      <nav aria-label="站内链接">
+        <a href="../">← 全部任务</a>
+        <a href="https://github.com/kimi-god/week2-training">GitHub 仓库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero wrap">
+    <p class="eyebrow">任务 02</p>
+    <h1>盒模型：<em>宽度到底算不算 padding</em></h1>
+    <p class="lead">
+      同一个卡片组件写两遍：第一版看着还行、其实已经坏了（宽度溢出 + margin 塌陷），
+      第二版只改三条 CSS 就修好了。中间那个可以拖滑块，实时看
+      content → padding → border → margin 四层怎么撑开盒子。
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="demo/box-demo.html">拖一下盒模型</a>
+      <a class="btn btn-ghost" href="card-before.html">先看坏掉的那版</a>
+    </div>
+  </main>
+
+  <section class="list wrap">
+    <ol class="cards">
+      <li class="card">
+        <span class="num">①</span>
+        <div class="card-body">
+          <h3><a href="card-before.html">修复前：三个真 bug</a></h3>
+          <p>卡片刻意留了宽度溢出、父级 margin 塌陷、手算尺寸不可维护三处问题，附一张尺寸账本表自己找。</p>
+          <ul class="tags"><li>content-box</li><li>向外塌陷</li><li>400 + 52 + 8 = 460</li></ul>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="num">②</span>
+        <div class="card-body">
+          <h3><a href="card-after.html">修复后：三条规则</a></h3>
+          <p>统一 <code>box-sizing: border-box</code>、给父级加 padding 或 BFC 边界、用 flex + gap 管间距。</p>
+          <ul class="tags"><li>border-box</li><li>阻断塌陷</li><li>flex gap</li></ul>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="num">③</span>
+        <div class="card-body">
+          <h3><a href="demo/box-demo.html">交互演示：调数字看变化</a></h3>
+          <p>拖动 width / height / padding / border / margin 与 box-sizing，下方实时给出内容尺寸、真实占位和等价 CSS。</p>
+          <ul class="tags"><li>可交互</li><li>实时数值</li><li>对比表</li></ul>
+        </div>
+      </li>
+
+      <li class="card">
+        <span class="num">④</span>
+        <div class="card-body">
+          <h3><a href="https://github.com/kimi-god/week2-training/blob/main/02-box-model/README.md">配套笔记</a></h3>
+          <p>四要素结构图、标准盒与怪异盒的数值对照、display 三种取值、DevTools 怎么看、AI 定位 bug 的提示词。</p>
+          <ul class="tags"><li>笔记</li><li>DevTools</li><li>AI 提示词</li></ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer class="foot wrap">
+    <p>唐泽鹏 · 软件工程 2026 级</p>
+    <p><a href="../">返回实训仓库首页</a></p>
+  </footer>
+</body>
+</html>
