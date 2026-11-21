@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>唐泽鹏 · 个人作品集</title>
+  <meta name="description" content="唐泽鹏的个人作品集：2026 级软件工程，记录前端学习与项目实践。">
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+  <!-- 外部样式表：结构与表现彻底分离 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ========== 导航 ========== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark">TZP</span>
+        <span class="brand-text">唐泽鹏</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#journey">学习路径</a></li>
+        <li><a class="nav-cta" href="#contact">联系我</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== 首屏：个人介绍卡片 ========== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-card">
+          <img class="hero-avatar" src="assets/avatar.svg" alt="唐泽鹏的头像图标" width="132" height="132">
+          <div class="hero-meta">
+            <p class="hero-eyebrow">PROFILE / No.18</p>
+            <h1 id="hero-title">唐泽鹏</h1>
+            <p class="hero-role">2026 级 · 软件工程</p>
+            <ul class="hero-tags">
+              <li>湖南 → 广东</li>
+              <li>学号 26215120432</li>
+              <li>F1 车迷</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h2 class="hero-lead">
+            把乱七八糟的页面，<br>
+            <em>收拾干净。</em>
+          </h2>
+          <p class="hero-desc">
+            18 岁，湖南人，现在在广东读书。喜欢汽车、看 F1，也喜欢写代码。
+            目前的方向是前端——从 HTML 搭骨架，到 CSS 穿衣服，正在把每一个像素对齐。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">看看我的项目</a>
+            <a class="btn btn-ghost" href="#contact">聊聊</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>完成任务</dt><dd>4<span>项</span></dd></div>
+            <div><dt>提交次数</dt><dd>6<span>次</span></dd></div>
+            <div><dt>学习周数</dt><dd>02<span>周</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 关于我 ========== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <p class="section-index">01</p>
+        <h2 class="section-title" id="about-title">关于我</h2>
+        <p class="section-sub">一句话版：一个喜欢把细节做对的人。</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-text">
+          <p>
+            我叫唐泽鹏，2026 级软件工程专业。喜欢汽车和 F1，喜欢那种「一圈一圈把时间磨快」的过程——
+            写代码也是这样，第一次能跑起来，第二次能看懂，第三次才算真的会。
+          </p>
+          <p>
+            现在在系统学前端：先把 HTML 的语义结构搭稳，再用 CSS 把版式、间距、层次做干净。
+            比起堆功能，我更在意页面读起来顺不顺、窗口缩小时会不会散。
+          </p>
+          <p>
+            接下来会把 Java / Spring Boot 的后端也补上，目标是做一个前后端都能独立走通的完整项目。
+          </p>
+        </article>
+
+        <aside class="about-facts" aria-label="个人信息速览">
+          <h3 class="facts-title">速览</h3>
+          <dl class="facts-list">
+            <div><dt>姓名</dt><dd>唐泽鹏</dd></div>
+            <div><dt>年级</dt><dd>2026 级</dd></div>
+            <div><dt>专业</dt><dd>软件工程</dd></div>
+            <div><dt>学号</dt><dd>26215120432</dd></div>
+            <div><dt>坐标</dt><dd>广东 · 在校</dd></div>
+            <div><dt>爱好</dt><dd>赛车 / F1 / 写页面</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 技能 ========== -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <p class="section-index">02</p>
+        <h2 class="section-title" id="skills-title">技能</h2>
+        <p class="section-sub">诚实标注：能做、正在学、只是了解。</p>
+      </div>
+
+      <ul class="skills-list">
+        <li class="skill">
+          <div class="skill-head"><span class="skill-name">HTML 语义结构</span><span class="skill-level">能做</span></div>
+          <p class="skill-note">语义化标签、可访问性、表单、图片与资源组织</p>
+          <div class="skill-bar" role="img" aria-label="熟练度 80%"><span style="width:80%"></span></div>
+        </li>
+        <li class="skill">
+          <div class="skill-head"><span class="skill-name">CSS 布局与样式</span><span class="skill-level">能做</span></div>
+          <p class="skill-note">盒模型、选择器与优先级、Flex、响应式断点</p>
+          <div class="skill-bar" role="img" aria-label="熟练度 75%"><span style="width:75%"></span></div>
+        </li>
+        <li class="skill">
+          <div class="skill-head"><span class="skill-name">Git 版本管理</span><span class="skill-level">能做</span></div>
+          <p class="skill-note">提交规范、分支合并、.gitignore、远程协作</p>
+          <div class="skill-bar" role="img" aria-label="熟练度 70%"><span style="width:70%"></span></div>
+        </li>
+        <li class="skill">
+          <div class="skill-head"><span class="skill-name">JavaScript</span><span class="skill-level">正在学</span></div>
+          <p class="skill-note">DOM 操作、事件、交互组件</p>
+          <div class="skill-bar" role="img" aria-label="熟练度 45%"><span class="w45" style="width:45%"></span></div>
+        </li>
+        <li class="skill">
+          <div class="skill-head"><span class="skill-name">Java / Spring Boot</span><span class="skill-level">正在学</span></div>
+          <p class="skill-note">基础语法、Web 接口、数据库连接</p>
+          <div class="skill-bar" role="img" aria-label="熟练度 35%"><span class="w35" style="width:35%"></span></div>
+        </li>
+        <li class="skill">
+          <div class="skill-head"><span class="skill-name">Figma / 设计感</span><span class="skill-level">只是了解</span></div>
+          <p class="skill-note">能看懂设计稿、会临摹，还不能独立出图</p>
+          <div class="skill-bar" role="img" aria-label="熟练度 25%"><span class="w25" style="width:25%"></span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== 项目展示区（Flex 卡片） ========== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="section-index">03</p>
+        <h2 class="section-title" id="projects-title">项目</h2>
+        <p class="section-sub">都是能点开看的，不是截图。</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-thumb">
+            <img src="assets/proj-css.svg" alt="任务一 CSS 入门页面的界面示意" width="720" height="420" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-name">CSS 入门教学页</h3>
+              <span class="project-year">2026</span>
+            </div>
+            <p class="project-desc">
+              把三种样式引入、选择器优先级、常用基础样式做成一个可交互的教学页，
+              带一个能亲手验证 <code>!important</code> 的优先级实验。
+            </p>
+            <ul class="project-tags">
+              <li>HTML</li><li>CSS</li><li>CSS 变量</li>
+            </ul>
+            <a class="project-link" href="../01-css-basics/index.html">打开页面 →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">
+            <img src="assets/proj-box.svg" alt="盒模型与卡片修复的界面示意" width="720" height="420" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-name">盒模型卡片组件</h3>
+              <span class="project-year">2026</span>
+            </div>
+            <p class="project-desc">
+              一张「看起来还行、其实已经坏了」的卡片：宽度溢出、margin 塌陷。
+              配套交互演示，拖滑块就能看清 padding / border 如何改变真实占位。
+            </p>
+            <ul class="project-tags">
+              <li>box-sizing</li><li>Flex</li><li>DevTools</li>
+            </ul>
+            <a class="project-link" href="../02-box-model/demo/box-demo.html">打开演示 →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">
+            <img src="assets/proj-git.svg" alt="git 提交历史与分支的示意图" width="720" height="420" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-name">Git 学习仓库</h3>
+              <span class="project-year">2026</span>
+            </div>
+            <p class="project-desc">
+              按方向归档的学习仓库：目录带序号、提交守住 feat / fix / docs 规范，
+              每条历史都能看懂自己当时在做什么。
+            </p>
+            <ul class="project-tags">
+              <li>Git</li><li>提交规范</li><li>.gitignore</li>
+            </ul>
+            <a class="project-link" href="../03-git-guide/README.md">查看指南 →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">
+            <img src="assets/proj-notes.svg" alt="学习笔记目录树与思维导图示意" width="720" height="420" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-name">学习笔记系统</h3>
+              <span class="project-year">进行中</span>
+            </div>
+            <p class="project-desc">
+              按「前端 / 算法 / 后端 / 面试」四类归档笔记，用目录树和思维导图串联知识点，
+              目标是把「查过的资料」变成「自己的说法」。
+            </p>
+            <ul class="project-tags">
+              <li>Markdown</li><li>知识管理</li>
+            </ul>
+            <a class="project-link" href="#contact">一起来整理 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 学习路径 ========== -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="section-head">
+        <p class="section-index">04</p>
+        <h2 class="section-title" id="journey-title">学习路径</h2>
+        <p class="section-sub">按周推进，每周一个看得见的产出。</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <p class="timeline-week">第一周</p>
+          <div class="timeline-body">
+            <h3>HTML 骨架 + 个人简介页</h3>
+            <p>语义化标签、标题层级、列表与图片，先把内容摆对。</p>
+          </div>
+        </li>
+        <li class="timeline-item is-current">
+          <p class="timeline-week">第二周</p>
+          <div class="timeline-body">
+            <h3>CSS 入门 · 盒模型 · Git · 作品集</h3>
+            <p>给简介页穿衣服 → 修盒模型 bug → 建仓库守提交规范 → 做出这一页。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <p class="timeline-week">第三周</p>
+          <div class="timeline-body">
+            <h3>响应式与布局进阶</h3>
+            <p>媒体查询、Grid、移动端适配，把页面做到手机上也不散。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <p class="timeline-week">之后</p>
+          <div class="timeline-body">
+            <h3>JavaScript → Vue → 后端</h3>
+            <p>让页面动起来，再往后端走通一个完整的项目闭环。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== 联系 ========== -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <p class="section-index">05</p>
+          <h2 class="section-title" id="contact-title">聊聊？</h2>
+          <p class="contact-desc">
+            想交流前端学习路线、一起做个小项目，或者只是想吐槽一下 F1 的进站策略，都欢迎。
+          </p>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <a href="https://github.com/kimi-god" rel="noopener">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">@kimi-god</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:26215120432@example.com">
+              <span class="contact-label">邮箱</span>
+              <span class="contact-value">26215120432@example.com</span>
+            </a>
+          </li>
+          <li>
+            <span class="contact-static">
+              <span class="contact-label">所在地</span>
+              <span class="contact-value">广东 · 中国</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-main">唐泽鹏 · 个人作品集</p>
+    <p class="footer-sub">
+      用 HTML + CSS + Flex 手写完成 · 无框架 · 无 JavaScript
+    </p>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="#top">回到顶部</a>
+      <a href="../README.md">仓库首页</a>
+    </nav>
+  </footer>
+</body>
+</html>

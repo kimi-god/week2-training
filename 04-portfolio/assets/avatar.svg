@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="个人头像：字母 T 速度标志">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132a4d"/>
+      <stop offset="100%" stop-color="#0a1523"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8cc6ff"/>
+      <stop offset="100%" stop-color="#2fe0c6"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="30" fill="url(#bg)"/>
+  <g opacity=".28" stroke="#4f9cf9" stroke-width="4" stroke-linecap="round">
+    <path d="M26 86h42"/><path d="M14 110h34"/><path d="M26 134h42"/>
+  </g>
+  <g opacity=".28" stroke="#2fe0c6" stroke-width="4" stroke-linecap="round">
+    <path d="M172 86h42"/><path d="M192 110h34"/><path d="M172 134h42"/>
+  </g>
+  <path d="M82 78h76M120 78v92" fill="none" stroke="url(#mark)" stroke-width="15"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

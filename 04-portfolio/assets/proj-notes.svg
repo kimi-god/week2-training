@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="学习笔记的目录树与思维导图示意图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121a2a"/><stop offset="100%" stop-color="#0a1018"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" rx="20" fill="url(#bg)"/>
+  <rect x="44" y="40" width="132" height="12" rx="6" fill="#c9a2ff"/>
+  <rect x="44" y="66" width="230" height="8" rx="4" fill="#24384f"/>
+
+  <g font-family="monospace" font-size="15">
+    <text x="52"  y="126" fill="#e8eefc">Notes/</text>
+    <g fill="#8fa9c4">
+      <text x="72"  y="164">├── CSS/</text>
+      <text x="72"  y="196">├── JS/</text>
+      <text x="72"  y="228">├── 算法/</text>
+      <text x="72"  y="260">└── 面试/</text>
+    </g>
+    <g fill="#5d7691" font-size="13">
+      <text x="188" y="164">盒模型 · 层叠与优先级.md</text>
+      <text x="188" y="196">事件循环 · 闭包.md</text>
+      <text x="188" y="228">二分 · 双指针.md</text>
+      <text x="188" y="260">HTTP · 浏览器渲染.md</text>
+    </g>
+  </g>
+
+  <g transform="translate(500 130)" stroke="#2fe0c6" stroke-width="2" fill="none" opacity=".8">
+    <circle cx="0" cy="0" r="34"/>
+    <circle cx="90" cy="-64" r="24"/>
+    <circle cx="96" cy="12" r="24"/>
+    <circle cx="76" cy="80" r="24"/>
+    <path d="M30 -20l38 -28M34 8l40 0M28 22l32 40"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#9fe8dd" text-anchor="middle">
+    <text x="500" y="134">学习</text>
+    <text x="590" y="70">前端</text>
+    <text x="596" y="147">算法</text>
+    <text x="576" y="215">后端</text>
+  </g>
+</svg>
