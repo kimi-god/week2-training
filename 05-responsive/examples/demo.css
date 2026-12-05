@@ -1,0 +1,482 @@
+/* ============================================================
+   任务 05 · 三个响应式示例的共用样式
+   只在 examples/ 下使用：外壳共用，每页自己的规则用 body[data-page] 区分
+   断点与 05 主页一致：≥1024 桌面 / 768–1023 平板 / <768 手机
+   ============================================================ */
+
+/* ---------- 1. 变量（与 05 主页、04 作品集同一套） ---------- */
+:root {
+  --ink-900: #0b1220;
+  --ink-800: #101b2d;
+
+  --text: #16283f;
+  --text-soft: #4a5d75;
+  --text-mute: #7b8ca0;
+  --text-invert: #eaf2ff;
+
+  --accent: #2f6df6;
+  --accent-dark: #245ad9;
+  --accent-soft: #e8f0ff;
+  --accent-line: #b9cdfb;
+  --ok: #12a36b;
+
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --line: #e3e8f0;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+
+  /* 三档留白与正文宽度：示例页比 05 主页窄，数值单独定 */
+  --pad-x: 24px;
+  --measure: 860px;
+  --gap: 40px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 27, 45, .06);
+  --shadow: 0 8px 24px -12px rgba(16, 27, 45, .18);
+
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+
+/* ---------- 2. 重置与基础 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ol, ul, pre, table {
+  margin: 0;
+}
+
+ol, ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: .92em;
+  padding: .12em .38em;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- 3. 外壳：顶栏 / 内容宽 / 页脚 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 248, 251, .88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 12px var(--pad-x);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-soft);
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+.crumb {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--text-mute);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+.demo-head {
+  padding-top: 52px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.demo-title {
+  margin-top: 10px;
+  font-size: clamp(28px, 4.6vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+
+.lead {
+  margin-top: 14px;
+  max-width: 52ch;
+  font-size: 17px;
+  color: var(--text-soft);
+}
+
+/* ---------- 4. 当前断点提示（纯 CSS，与 05 主页同一手法） ---------- */
+.bp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.bp-chips li {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.bp-chips li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (min-width: 1024px) {
+  .bp-chips .chip-wide { display: flex; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bp-chips .chip-mid { display: flex; }
+}
+
+@media (max-width: 767px) {
+  .bp-chips .chip-narrow { display: flex; }
+}
+
+/* ---------- 5. 演示区与代码块 ---------- */
+.stage {
+  margin-top: var(--gap);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.stage-label {
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.code {
+  overflow-x: auto;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-900);
+  color: #d7e3f7;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.code code {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
+.note {
+  margin-top: var(--gap);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 14px;
+}
+
+.note code {
+  background: rgba(47, 109, 246, .12);
+  color: var(--accent-dark);
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 64px auto 0;
+  padding: 20px var(--pad-x) 44px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--text-mute);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* ---------- 6. 示例一：同一份内容，三档栏数 ---------- */
+body[data-page="columns"] .cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+body[data-page="columns"] .mini {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 118px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+body[data-page="columns"] .mini-no {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--accent);
+}
+
+body[data-page="columns"] .mini-title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+body[data-page="columns"] .mini-desc {
+  font-size: 13.5px;
+  color: var(--text-mute);
+}
+
+@media (min-width: 768px) {
+  body[data-page="columns"] .cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  body[data-page="columns"] .cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 7. 示例二：字号与留白对照表 ---------- */
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.spec caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-mute);
+  text-align: left;
+}
+
+.spec th,
+.spec td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec thead th {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: .02em;
+  color: var(--text-soft);
+  border-bottom: 1.5px solid var(--line);
+}
+
+.spec tbody th {
+  font-weight: 600;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.spec td {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+/* 当前生效的那一列高亮 */
+@media (min-width: 1024px) {
+  .spec .c-wide { background: var(--accent-soft); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .spec .c-mid { background: var(--accent-soft); }
+}
+
+@media (max-width: 767px) {
+  .spec .c-narrow { background: var(--accent-soft); }
+}
+
+/* 活标本：直接按当前断点渲染，缩窗口就能看到变化 */
+.specimen {
+  margin-top: var(--gap);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.specimen h3 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.24;
+  letter-spacing: -.015em;
+}
+
+.specimen p {
+  margin-top: 10px;
+  max-width: 60ch;
+  color: var(--text-soft);
+}
+
+.specimen .small {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-mute);
+}
+
+/* ---------- 8. 示例三：auto-fit 与 auto-fill ---------- */
+body[data-page="gallery"] .auto {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+body[data-page="gallery"] .auto-fill {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+body[data-page="gallery"] .tile {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+
+body[data-page="gallery"] .tile strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+
+/* ---------- 9. 响应式：窄屏收留白 ---------- */
+@media (max-width: 767px) {
+  :root {
+    --pad-x: 18px;
+    --gap: 28px;
+  }
+
+  .demo-head {
+    padding-top: 36px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .stage,
+  .specimen {
+    padding: 16px;
+  }
+
+  .spec th,
+  .spec td {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  .spec td {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .spec thead th,
+  .spec td {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

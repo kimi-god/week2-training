@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例 02 · 字号与留白，三档实数 | 任务 5</title>
+  <meta name="description" content="三档断点下真实的字号、留白与栏数对照表，加一段随窗口变化的活标本。">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body data-page="type-scale">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="../index.html">← 返回任务 5</a>
+      <span class="crumb">示例 02 / 03 · 字号与留白</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="demo-head">
+      <p class="eyebrow">示例 02 · 字号与留白</p>
+      <h1 class="demo-title">三档断点，各是什么数</h1>
+      <p class="lead">
+        下表是任务 5 主页真正在用的数值。哪一列被点亮，就说明现在生效的是哪一档——
+        没写 JavaScript，靠三条媒体查询。
+      </p>
+      <ul class="bp-chips" aria-label="当前断点">
+        <li class="chip-wide">≥ 1024px · 桌面</li>
+        <li class="chip-mid">768–1023px · 平板</li>
+        <li class="chip-narrow">&lt; 768px · 手机</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <p class="stage-label">对照表 · 亮起来的是当前生效的一列</p>
+      <table class="spec">
+        <thead>
+          <tr>
+            <th scope="col">项目</th>
+            <th scope="col" class="c-wide">桌面 ≥1024px</th>
+            <th scope="col" class="c-mid">平板 768–1023px</th>
+            <th scope="col" class="c-narrow">手机 &lt;768px</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">正文字号</th>
+            <td class="c-wide">16px / 1.7</td>
+            <td class="c-mid">16px / 1.7</td>
+            <td class="c-narrow">16px / 1.7</td>
+          </tr>
+          <tr>
+            <th scope="row">导语字号</th>
+            <td class="c-wide">17px</td>
+            <td class="c-mid">17px</td>
+            <td class="c-narrow">16px</td>
+          </tr>
+          <tr>
+            <th scope="row">大标题</th>
+            <td class="c-wide">56px（clamp 封顶）</td>
+            <td class="c-mid">5vw ≈ 38–51px</td>
+            <td class="c-narrow">34px（clamp 下限）</td>
+          </tr>
+          <tr>
+            <th scope="row">左右留白</th>
+            <td class="c-wide">24px</td>
+            <td class="c-mid">24px</td>
+            <td class="c-narrow">18px</td>
+          </tr>
+          <tr>
+            <th scope="row">区块间距</th>
+            <td class="c-wide">84px</td>
+            <td class="c-mid">64px</td>
+            <td class="c-narrow">52px</td>
+          </tr>
+          <tr>
+            <th scope="row">卡片栏数</th>
+            <td class="c-wide">4 栏</td>
+            <td class="c-mid">2–3 栏</td>
+            <td class="c-narrow">1 栏</td>
+          </tr>
+        </tbody>
+        <caption>栏数由 <code>repeat(auto-fill, minmax(240px, 1fr))</code> 自己算，不写死断点。</caption>
+      </table>
+    </div>
+
+    <div class="specimen">
+      <p class="small">活标本 · 下面这段就是本页的真实排版，缩窗口它会变</p>
+      <h3>标题用 clamp，字号随宽度滑</h3>
+      <p>
+        正文始终 16px。手机上不缩正文——先收左右留白（24 → 18）、再收区块间距（84 → 52），
+        最后才考虑字号：只有导语从 17px 降到 16px。
+      </p>
+      <p class="small">这就是那句经验的来处：窄屏先省空间，别急着缩字。</p>
+    </div>
+
+    <p class="note">
+      大标题没写进媒体查询，用的是 <code>clamp(34px, 5vw, 56px)</code>：宽度一滑字号就跟着走，
+      到了上下限才停。能用一行 <code>clamp()</code> 解决的事，不必开三档断点。
+    </p>
+
+    <div class="stage">
+      <p class="stage-label">对应的 CSS</p>
+      <pre class="code"><code>/* 桌面就是默认值：不写媒体查询 */
+:root {
+  --wrap: 1120px;
+  --pad-x: 24px;
+  --section-gap: 84px;
+}
+
+/* 平板起，留白先收一档 */
+@media (max-width: 1023px) {
+  :root { --section-gap: 64px; }
+}
+
+/* 手机：留白再收，导语缩 1px */
+@media (max-width: 767px) {
+  :root { --pad-x: 18px; --section-gap: 52px; }
+  .hero-lead { font-size: 16px; }
+}</code></pre>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>唐泽鹏 · 实训仓库 05 · 示例 02</span>
+    <a href="gallery.html">下一个示例：Grid 自动排列 →</a>
+  </footer>
+</body>
+</html>

@@ -23,7 +23,7 @@ python -m http.server 5173
 | `style.css` | 全部样式：外部样式表，一条 `<style>` 都没有 |
 | `assets/avatar.svg` | 头像图标（手写 SVG，无位图依赖） |
 | `assets/proj-*.svg` | 前四个项目卡片的缩略图（手写 SVG） |
-| `assets/proj-responsive.svg` | 第五张通栏卡（05 响应式骨架）的缩略图（手写 SVG） |
+| `assets/proj-responsive.svg` | 第五张通栏卡（05 响应式）的缩略图（手写 SVG） |
 
 ## 联系信息
 

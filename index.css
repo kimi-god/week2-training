@@ -265,30 +265,15 @@ code {
   border: 1px solid var(--line);
 }
 
-/* 第三周预置：奇数张时最后一张通栏，虚线边 + 淡底表示「还没填完」 */
+/* 第五张通栏：奇数张时最后一张独占一行，用淡蓝底暗示「这是最新的那一站」 */
 .card-next {
   flex: 1 1 100%;
-  border-style: dashed;
-  background: #fcfdff;
+  border-color: #b9cdfb;
+  background: linear-gradient(115deg, #ffffff 0%, #f4f8ff 55%, #eaf1ff 100%);
 }
 
 .card-next p {
   max-width: 74ch;   /* 通栏后限制行长，避免一行字拉得太长 */
-}
-
-.badge {
-  display: inline-block;
-  margin-left: 10px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  vertical-align: 3px;
-  color: #8a6a12;
-  background: #fdf4d6;
-  border: 1px solid #efdfae;
 }
 
 /* 截图 */

@@ -2,7 +2,7 @@
 
 > 作者：唐泽鹏（软件工程 2026 级）　实训周期：第 2 周　预计用时：6 小时
 >
-> 本仓库对应实训任务的 **任务 1 ~ 任务 4**，外加第三周「响应式」的预置骨架（`05-responsive/`，结构已搭好、内容待填）；所有网页均为纯 HTML / CSS 手写，**零外部依赖、零构建**，克隆后双击即可打开。
+> 本仓库对应实训任务的 **任务 1 ~ 任务 5**（第 5 个是第三周「响应式」）；所有网页均为纯 HTML / CSS 手写，**零外部依赖、零构建**，克隆后双击即可打开。
 
 **🔗 在线预览：<https://kimi-god.github.io/week2-training/>**
 （GitHub Pages 托管，手机电脑都能直接打开，不用下载）
@@ -56,12 +56,17 @@ week2-training/                    ← 第二周实训仓库（本目录，独�
 │   └── assets/
 │       ├── avatar.svg             ←  头像占位图（纯矢量，可直接替换成自己的照片）
 │       ├── proj-*.svg             ←  前四张项目卡片的缩略图
-│       └── proj-responsive.svg    ←  第五张通栏卡（05 响应式骨架）的缩略图
+│       └── proj-responsive.svg    ←  第五张通栏卡（05 响应式）的缩略图
 │
-├── 05-responsive/                 ← 第三周预置：响应式与布局进阶（骨架，内容待填）
-│   ├── README.md                  ←  骨架范围、Grid 用法、断点表、待填清单
-│   ├── index.html                 ←  语义化骨架（导航 / 首屏 / 媒体查询 / 栅格 / 待填清单）
-│   └── style.css                  ←  外部 CSS：Grid 布局、三档断点、纯 CSS 断点自检面板
+├── 05-responsive/                 ← 第三周：响应式与布局进阶（三档断点 + 三个示例）
+│   ├── README.md                  ←  做了什么、三个示例、真实断点表、自查清单
+│   ├── index.html                 ←  语义化结构（导航 / 首屏 / 三张断点卡 / 标尺 / 三张示例卡 / 自查清单）
+│   ├── style.css                  ←  外部 CSS：Grid 布局、三档断点、纯 CSS 断点自检面板
+│   └── examples/                  ←  三个能点开的示例
+│       ├── demo.css               ←    三个示例页共用的外壳样式
+│       ├── columns.html           ←    示例 01：同一份内容，三档栏数（移动优先）
+│       ├── type-scale.html        ←    示例 02：字号 / 留白 / 栏数对照表 + 活标本
+│       └── gallery.html           ←    示例 03：auto-fit 与 auto-fill 并排对比
 │
 ├── docs/
 │   └── screenshots/               ←  各页面渲染截图（Chrome 无头导出，桌面 + 手机视口）
@@ -79,7 +84,7 @@ week2-training/                    ← 第二周实训仓库（本目录，独�
 | 2 · CSS 盒模型 | 四要素、标准盒 vs 怪异盒、display 转换、DevTools 调试、卡片组件与 margin 塌陷修复 | `02-box-model/` | ✅ |
 | 3 · git 基本使用 | 仓库建设、目录规划、提交规范、`.gitignore`、绿色贡献线 | `03-git-guide/README.md` + 本仓库全部提交记录 | ✅ |
 | 4 · 综合实战 | HTML+CSS+Flex、导航、个人介绍卡片、项目展示区、语义化标签、外部 CSS、推送到 git | `04-portfolio/` | ✅ |
-| 第三周预置 · 响应式 | 媒体查询三档断点、12 列 Grid 栅格、纯 CSS 断点自检面板 | `05-responsive/` | 🚧 骨架（内容待填） |
+| 5 · 响应式与布局进阶 | 媒体查询三档断点（真实字号/留白/栏数）、12 列 Grid 栅格、三个可打开的示例、纯 CSS 断点自检面板 | `05-responsive/` | ✅ |
 
 ---
 
@@ -92,7 +97,7 @@ week2-training/                    ← 第二周实训仓库（本目录，独�
 1. `01-css-basics/index.html` —— 先看任务 1 的知识点与实例
 2. `02-box-model/card-before.html` → `card-after.html` —— 对比修复前后的差别
 3. `04-portfolio/index.html` —— 最终的作品集页
-4. `05-responsive/index.html` —— 第三周预置骨架（拖宽/缩窄窗口，看右上角「当前断点」自己切）
+4. `05-responsive/index.html` —— 第三周响应式页（拖宽/缩窄窗口，看右上角「当前断点」自己切），`examples/` 里还有三个能点开的示例
 
 ### 2. 本地起个服务器（更接近真实环境，推荐）
 

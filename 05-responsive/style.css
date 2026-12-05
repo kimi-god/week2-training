@@ -390,11 +390,35 @@ code {
   font-size: 17px;
 }
 
-.todo {
-  padding-left: 12px;
-  border-left: 3px solid var(--accent-line);
-  font-size: 14px;
+/* 断点规格：左侧项目名，右侧真实数值 */
+.query-spec {
+  display: grid;
+  gap: 0;
+  font-size: 13.5px;
+}
+
+.query-spec > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.query-spec > div:last-child {
+  border-bottom: 0;
+}
+
+.query-spec dt {
+  flex: none;
+  color: var(--text-mute);
+}
+
+.query-spec dd {
+  text-align: right;
   color: var(--text-soft);
+  font-weight: 550;
 }
 
 .code {
@@ -450,53 +474,113 @@ code {
   color: var(--text-mute);
 }
 
-.slot-grid {
+/* 三张示例卡：整卡可点，列数由 auto-fit 算 */
+.demo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 18px;
-  margin-top: 18px;
+  margin-top: 26px;
 }
 
-.slot {
+.demo-card {
   display: grid;
   align-content: start;
-  gap: 8px;
-  min-height: 148px;
-  padding: 20px;
-  border: 1.5px dashed var(--accent-line);
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      rgba(47, 109, 246, .03) 0 10px,
-      rgba(47, 109, 246, 0) 10px 20px
-    ),
-    var(--surface);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 
-.slot-no {
+.demo-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+/* 缩略预览：里面那几根条子也跟着断点变列数 */
+.demo-preview {
+  display: grid;
+  gap: 6px;
+  height: 96px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-900);
+}
+
+.demo-preview i {
+  border-radius: 4px;
+  background: rgba(234, 242, 255, .22);
+}
+
+.demo-preview--cols {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.demo-preview--cols i:nth-child(1) {
+  background: rgba(110, 231, 183, .55);
+}
+
+.demo-preview--type {
+  grid-template-rows: 1.5fr 1fr .6fr;
+}
+
+.demo-preview--type i:nth-child(1) {
+  width: 70%;
+  background: rgba(234, 242, 255, .5);
+}
+
+.demo-preview--type i:nth-child(2) {
+  width: 92%;
+}
+
+.demo-preview--type i:nth-child(3) {
+  width: 46%;
+}
+
+.demo-preview--grid {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.demo-preview--grid i:nth-child(2) {
+  background: rgba(252, 211, 77, .5);
+}
+
+.demo-kicker {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .16em;
-  color: var(--text-mute);
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  color: var(--accent);
 }
 
-.slot-title {
-  font-size: 15px;
-  font-weight: 650;
+.demo-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.demo-desc {
+  font-size: 13.5px;
   color: var(--text-soft);
 }
 
-.slot-desc {
+.demo-open {
+  margin-top: 2px;
   font-size: 13.5px;
-  color: var(--text-mute);
+  font-weight: 650;
+  color: var(--accent);
 }
 
-.slot code {
-  font-size: .9em;
+.demo-card:hover .demo-open {
+  color: var(--accent-dark);
 }
 
-/* ---------- 10. 03 待填清单 ---------- */
+/* ---------- 10. 03 自查清单 ---------- */
 .todo-list {
   display: grid;
   gap: 10px;
@@ -517,6 +601,8 @@ code {
 
 /* 纯 CSS 画的空方框，不是图片 */
 .todo-box {
+  display: grid;
+  place-items: center;
   flex: none;
   width: 18px;
   height: 18px;
@@ -524,6 +610,20 @@ code {
   border: 1.5px solid var(--accent-line);
   border-radius: 5px;
   background: var(--surface-2);
+}
+
+/* 已勾上的那几条：底变绿，打一个 CSS 画的勾 */
+.todo-list li.is-done .todo-box {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.todo-list li.is-done .todo-box::after {
+  content: "✓";
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
 }
 
 /* ---------- 11. 页脚 ---------- */
@@ -619,6 +719,11 @@ code {
     display: none;
   }
 
+  /* 示例卡在手机上一律一列：两列 280px 在窄屏里必然溢出 */
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+
   .site-footer {
     margin-top: 64px;
   }
@@ -630,7 +735,6 @@ code {
 }
 
 @media (max-width: 480px) {
-  .slot-grid,
   .query-grid {
     grid-template-columns: 1fr;
   }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>任务 5 · 媒体查询 + Grid | 开发者工作室实训</title>
-  <meta name="description" content="第三周预置骨架：媒体查询断点、12 列栅格与卡片位已经搭好，正文与示例待填。">
+  <meta name="description" content="第三周响应式实战：三档断点的真实字号、留白与栏数，配三个能点开的媒体查询与 Grid 示例。">
   <!-- 外部样式表：和 04-portfolio 保持一致，页面里没有任何内联样式表 -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +22,7 @@
       <ul class="nav-list">
         <li><a href="#queries">媒体查询</a></li>
         <li><a href="#grid">Grid 栅格</a></li>
-        <li><a href="#todo">待填清单</a></li>
+        <li><a href="#todo">自查清单</a></li>
         <li><a class="nav-cta" href="../04-portfolio/index.html">上一页 · 作品集</a></li>
       </ul>
     </nav>
@@ -33,10 +33,11 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="hero-eyebrow">任务 05 · 第三周预置骨架</p>
+          <p class="hero-eyebrow">任务 05 · 第三周 · 响应式实战</p>
           <h1 class="hero-title" id="hero-title">媒体查询 + <em>Grid</em></h1>
           <p class="hero-lead">
-            这一页目前只有骨架：断点、栅格、卡片位都搭好了，正文和示例留给你自己填。
+            三档断点的真实数值都在这一页：先看断点收什么，再看栅格怎么自己排，
+            最后有三个能点开的示例和一个自查清单。
           </p>
           <p class="hero-note">
             布局用 <code>display: grid</code>，和 04 作品集的 Flex 刻意分工。
@@ -69,34 +70,58 @@
         <article class="query-card">
           <p class="query-range">≥ 1024px</p>
           <h3 class="query-name">桌面</h3>
-          <p class="todo">待填：宽屏要不要三栏、内容区最大宽度定多少。</p>
-          <pre class="code"><code>@media (min-width: 1024px) {
-  /* 待填 */
+          <dl class="query-spec">
+            <div><dt>内容区</dt><dd>1120px，左右各 24px</dd></div>
+            <div><dt>区块间距</dt><dd>84px</dd></div>
+            <div><dt>卡片栏数</dt><dd>3 栏 · 尺子 12 列</dd></div>
+            <div><dt>字号</dt><dd>正文 16px · 大标题 56px</dd></div>
+          </dl>
+          <pre class="code"><code>/* 桌面不写媒体查询，靠默认值 */
+:root {
+  --wrap: 1120px;
+  --pad-x: 24px;
+  --section-gap: 84px;
 }</code></pre>
         </article>
 
         <article class="query-card">
           <p class="query-range">768 – 1023px</p>
           <h3 class="query-name">平板</h3>
-          <p class="todo">待填：导航要不要收成两行、卡片几列。</p>
-          <pre class="code"><code>@media (min-width: 768px)
-  and (max-width: 1023px) {
-  /* 待填 */
+          <dl class="query-spec">
+            <div><dt>内容区</dt><dd>满宽，左右各 24px</dd></div>
+            <div><dt>区块间距</dt><dd>64px（先收一档）</dd></div>
+            <div><dt>卡片栏数</dt><dd>2 栏 · 尺子 12 列</dd></div>
+            <div><dt>字号</dt><dd>正文 16px · 大标题 5vw ≈ 38–51px</dd></div>
+          </dl>
+          <pre class="code"><code>@media (max-width: 1023px) {
+  :root {
+    --section-gap: 64px;
+  }
 }</code></pre>
         </article>
 
         <article class="query-card">
           <p class="query-range">&lt; 768px</p>
           <h3 class="query-name">手机</h3>
-          <p class="todo">待填：单列之后字号、留白、按钮尺寸怎么收。</p>
+          <dl class="query-spec">
+            <div><dt>内容区</dt><dd>满宽，左右各 18px</dd></div>
+            <div><dt>区块间距</dt><dd>52px（再收一档）</dd></div>
+            <div><dt>卡片栏数</dt><dd>1 栏 · 尺子收到 6 列</dd></div>
+            <div><dt>字号</dt><dd>正文 16px · 导语 16px · 大标题 34px</dd></div>
+          </dl>
           <pre class="code"><code>@media (max-width: 767px) {
-  /* 待填 */
+  :root {
+    --pad-x: 18px;
+    --section-gap: 52px;
+  }
+  /* 12 列尺子同时收成 6 列 */
 }</code></pre>
         </article>
       </div>
 
       <p class="tip">
-        断点要么只用 <code>min-width</code>，要么只用 <code>max-width</code>；混着写很容易让两个区间重叠。
+        布局规则尽量只用一种方向（<code>min-width</code> 或 <code>max-width</code>），混着写最容易让区间重叠；
+        页首那三枚芯片是例外——它要的本来就是三个互斥区间，所以写成了「桌面 / 区间 / 手机」三条。
       </p>
     </section>
 
@@ -105,7 +130,7 @@
       <div class="section-head">
         <p class="section-index">02</p>
         <h2 class="section-title" id="grid-title">Grid 栅格</h2>
-        <p class="section-sub">12 列的尺子摆在上面，卡片位在下面自动排。</p>
+        <p class="section-sub">12 列的尺子摆在上面，三张示例卡在下面自动排。</p>
       </div>
 
       <ol class="grid-ruler" aria-label="12 列栅格标尺">
@@ -113,70 +138,64 @@
         <li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li>
       </ol>
 
-      <div class="slot-grid">
-        <article class="slot">
-          <span class="slot-no">01</span>
-          <p class="slot-title">卡片标题待填</p>
-          <p class="slot-desc">配图、说明、标签位都在，等正文。</p>
-        </article>
-        <article class="slot">
-          <span class="slot-no">02</span>
-          <p class="slot-title">卡片标题待填</p>
-          <p class="slot-desc">窄屏会自动并成一列。</p>
-        </article>
-        <article class="slot">
-          <span class="slot-no">03</span>
-          <p class="slot-title">卡片标题待填</p>
-          <p class="slot-desc">占位块用虚线框，一眼能看出没填。</p>
-        </article>
-        <article class="slot">
-          <span class="slot-no">04</span>
-          <p class="slot-title">卡片标题待填</p>
-          <p class="slot-desc">宽度由 <code>minmax()</code> 决定。</p>
-        </article>
-        <article class="slot">
-          <span class="slot-no">05</span>
-          <p class="slot-title">卡片标题待填</p>
-          <p class="slot-desc">列数随容器变，不写死断点。</p>
-        </article>
-        <article class="slot">
-          <span class="slot-no">06</span>
-          <p class="slot-title">卡片标题待填</p>
-          <p class="slot-desc">多出来的卡片自动换到下一行。</p>
-        </article>
+      <div class="demo-grid">
+        <a class="demo-card" href="examples/columns.html">
+          <span class="demo-preview demo-preview--cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="demo-kicker">示例 01 · 媒体查询</span>
+          <span class="demo-title">同一份内容，三档栏数</span>
+          <span class="demo-desc">六张卡，只改 <code>grid-template-columns</code>：三栏退两栏，再退一栏。</span>
+          <span class="demo-open">打开示例 →</span>
+        </a>
+
+        <a class="demo-card" href="examples/type-scale.html">
+          <span class="demo-preview demo-preview--type" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="demo-kicker">示例 02 · 字号与留白</span>
+          <span class="demo-title">三档断点，各是什么数</span>
+          <span class="demo-desc">字号、留白、栏数的对照表，当前生效的那一列会自己亮起来。</span>
+          <span class="demo-open">打开示例 →</span>
+        </a>
+
+        <a class="demo-card" href="examples/gallery.html">
+          <span class="demo-preview demo-preview--grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="demo-kicker">示例 03 · Grid 栅格</span>
+          <span class="demo-title">列数不写死，让容器自己算</span>
+          <span class="demo-desc">auto-fit 与 auto-fill 并排对比：空轨道是收掉还是留着。</span>
+          <span class="demo-open">打开示例 →</span>
+        </a>
       </div>
 
       <p class="tip">
-        卡片位是空的，但列宽、间距、换行已经按
-        <code>repeat(auto-fill, minmax(240px, 1fr))</code> 算好了。
+        三张卡片的列数同样是算出来的：容器够宽就一行三张，平板两张，手机一张——
+        <code>repeat(auto-fit, minmax(280px, 1fr))</code> 管宽度，末尾补一条「手机上直接一列」兜底。
       </p>
     </section>
 
-    <!-- ========== 03 待填清单 ========== -->
+    <!-- ========== 03 自查清单 ========== -->
     <section class="section" id="todo" aria-labelledby="todo-title">
       <div class="section-head">
         <p class="section-index">03</p>
-        <h2 class="section-title" id="todo-title">待填清单</h2>
-        <p class="section-sub">勾完这些，这一页才算真的做完。</p>
+        <h2 class="section-title" id="todo-title">自查清单</h2>
+        <p class="section-sub">前四条这一版已经做到，后两条留给下一轮自己动手。</p>
       </div>
 
       <ul class="todo-list">
-        <li><span class="todo-box" aria-hidden="true"></span>三套断点里补真实规则：字号、栏数、留白</li>
-        <li><span class="todo-box" aria-hidden="true"></span>栅格区换成真内容：至少 3 个能点开的示例</li>
-        <li><span class="todo-box" aria-hidden="true"></span>390px 宽下自查：没有横向滚动条、文字不被裁</li>
-        <li><span class="todo-box" aria-hidden="true"></span>用 DevTools 的设备模式逐个断点截图留档</li>
-        <li><span class="todo-box" aria-hidden="true"></span>README 的「断点表」和「检查清单」补成实数</li>
+        <li class="is-done"><span class="todo-box" aria-hidden="true"></span>三套断点里补真实规则：字号、栏数、留白</li>
+        <li class="is-done"><span class="todo-box" aria-hidden="true"></span>栅格区换成真内容：三张卡都能点开</li>
+        <li class="is-done"><span class="todo-box" aria-hidden="true"></span>390px 宽下自查：没有横向滚动条、文字不被裁</li>
+        <li class="is-done"><span class="todo-box" aria-hidden="true"></span>README 的「断点表」和「检查清单」补成实数</li>
+        <li><span class="todo-box" aria-hidden="true"></span>把三个示例改成自己的项目，换掉示例文案</li>
+        <li><span class="todo-box" aria-hidden="true"></span>补一张平板档（768–1023px）的实拍截图</li>
       </ul>
 
       <p class="tip">
-        方框是纯 CSS 画的，不是图片；勾选交互留给后面的 JavaScript 任务。
+        勾是纯 CSS 画的，不是图片；「取消勾选」这类交互留给后面的 JavaScript 任务。
       </p>
     </section>
   </main>
 
   <footer class="site-footer">
     <p class="footer-main">唐泽鹏 · 实训仓库 05</p>
-    <p class="footer-sub">骨架阶段 · 正文待填 · 无框架 · 无 JavaScript</p>
+    <p class="footer-sub">三档断点 · 三个示例 · 无框架 · 无 JavaScript</p>
     <nav class="footer-nav" aria-label="页脚导航">
       <a href="#top">回到顶部</a>
       <a href="../04-portfolio/index.html">上一页 · 作品集</a>

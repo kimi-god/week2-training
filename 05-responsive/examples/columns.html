@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例 01 · 同一份内容，三档栏数 | 任务 5</title>
+  <meta name="description" content="用三条 min-width 媒体查询，把同一组六张卡片从一栏排到三栏。">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body data-page="columns">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="../index.html">← 返回任务 5</a>
+      <span class="crumb">示例 01 / 03 · 媒体查询</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="demo-head">
+      <p class="eyebrow">示例 01 · 媒体查询</p>
+      <h1 class="demo-title">同一份内容，三档栏数</h1>
+      <p class="lead">
+        六张卡片，HTML 一个字不改。窗口变窄时只改 <code>grid-template-columns</code>：
+        三栏退成两栏，再退成一栏。
+      </p>
+      <ul class="bp-chips" aria-label="当前断点">
+        <li class="chip-wide">≥ 1024px · 三栏</li>
+        <li class="chip-mid">768–1023px · 两栏</li>
+        <li class="chip-narrow">&lt; 768px · 一栏</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <p class="stage-label">实时演示 · 缩窗口看栏数变化</p>
+      <div class="cols">
+        <article class="mini">
+          <p class="mini-no">01</p>
+          <p class="mini-title">先写窄屏</p>
+          <p class="mini-desc">基础样式默认一栏，媒体查询只负责往上加。</p>
+        </article>
+        <article class="mini">
+          <p class="mini-no">02</p>
+          <p class="mini-title">再写宽屏</p>
+          <p class="mini-desc">从小到大叠 <code>min-width</code>，不会互相覆盖。</p>
+        </article>
+        <article class="mini">
+          <p class="mini-no">03</p>
+          <p class="mini-title">只改一处</p>
+          <p class="mini-desc">每条查询里只有一行声明，改的是同一个属性。</p>
+        </article>
+        <article class="mini">
+          <p class="mini-no">04</p>
+          <p class="mini-title">间距同步收</p>
+          <p class="mini-desc">栏数变了，gap 也要跟着调，不然窄屏会挤。</p>
+        </article>
+        <article class="mini">
+          <p class="mini-no">05</p>
+          <p class="mini-title">不用 JavaScript</p>
+          <p class="mini-desc">宽度判断全交给浏览器，脚本一行都没有。</p>
+        </article>
+        <article class="mini">
+          <p class="mini-no">06</p>
+          <p class="mini-title">断点要少</p>
+          <p class="mini-desc">三档够用；每多一档，以后就多一处要维护。</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="note">
+      这份示例故意只用 <code>min-width</code>（移动优先），和任务 5 主页的
+      <code>max-width</code> 写法正好互为对照：两种都能用，但一页里别混着写。
+    </p>
+
+    <div class="stage">
+      <p class="stage-label">对应的 CSS</p>
+      <pre class="code"><code>/* 基础：一栏 */
+.cols { grid-template-columns: 1fr; }
+
+@media (min-width: 768px) {
+  .cols { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .cols { grid-template-columns: repeat(3, 1fr); }
+}</code></pre>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>唐泽鹏 · 实训仓库 05 · 示例 01</span>
+    <a href="type-scale.html">下一个示例：字号与留白 →</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例 03 · Grid 自己决定排几列 | 任务 5</title>
+  <meta name="description" content="auto-fit 与 auto-fill 的差别：卡片多了自动换行，列数交给容器宽度算。">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body data-page="gallery">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="../index.html">← 返回任务 5</a>
+      <span class="crumb">示例 03 / 03 · Grid 栅格</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="demo-head">
+      <p class="eyebrow">示例 03 · Grid 栅格</p>
+      <h1 class="demo-title">列数不写死，让容器自己算</h1>
+      <p class="lead">
+        <code>repeat(auto-fit, minmax(200px, 1fr))</code> 的意思是：每列至少 200px，
+        能塞几列就塞几列，剩下的宽度平均分给这些列。窗口一动，列数自己变。
+      </p>
+    </div>
+
+    <div class="stage">
+      <p class="stage-label">auto-fit · 六张卡，列数随宽度变</p>
+      <div class="auto">
+        <article class="tile"><strong>01</strong>卡片多了自动换行，不用管顺序。</article>
+        <article class="tile"><strong>02</strong>窄屏两列，宽屏四列，中间没有断点。</article>
+        <article class="tile"><strong>03</strong>卡片高度参差不齐时，各行按内容撑开。</article>
+        <article class="tile"><strong>04</strong>文字长短不一时，列宽仍保持相等。</article>
+        <article class="tile"><strong>05</strong>改一个数字就能整体调疏密。</article>
+        <article class="tile"><strong>06</strong>手机上一列，读起来不挤。</article>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="stage-label">auto-fit 与 auto-fill 的差别 · 都只放两张卡</p>
+      <div class="auto">
+        <article class="tile"><strong>auto-fit</strong>空轨道被收掉，两张卡各自拉宽到半行。</article>
+        <article class="tile"><strong>auto-fit</strong>所以「卡少」时会显得很宽。</article>
+      </div>
+      <div class="auto-fill">
+        <article class="tile"><strong>auto-fill</strong>空轨道保留，卡片维持 200px 最小宽度。</article>
+        <article class="tile"><strong>auto-fill</strong>右边空出一条轨道，位置留给「还没来的卡」。</article>
+      </div>
+    </div>
+
+    <p class="note">
+      两个关键字只差一个词，效果却不同：<code>auto-fit</code> 收掉空轨道，
+      <code>auto-fill</code> 留着空轨道。选哪个，取决于你希望「卡少时」宽还是窄。
+    </p>
+
+    <div class="stage">
+      <p class="stage-label">对应的 CSS</p>
+      <pre class="code"><code>/* 自动排：能塞几列塞几列，剩余宽度平分 */
+.auto {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* 只把 auto-fit 换成 auto-fill，空轨道就留下来了 */
+.auto-fill {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}</code></pre>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>唐泽鹏 · 实训仓库 05 · 示例 03</span>
+    <a href="../index.html">回任务 5 看断点说明 →</a>
+  </footer>
+</body>
+</html>
