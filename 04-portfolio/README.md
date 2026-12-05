@@ -25,6 +25,19 @@ python -m http.server 5173
 | `assets/proj-*.svg` | 前四个项目卡片的缩略图（手写 SVG） |
 | `assets/proj-responsive.svg` | 第五张通栏卡（05 响应式骨架）的缩略图（手写 SVG） |
 
+## 联系信息
+
+联系区在 `04-portfolio/index.html:304` 的 `<section id="contact">`，当前显示：
+
+| 项 | 值 | 位置 |
+|---|---|---|
+| 邮箱 | `tzp6689@qq.com` | `04-portfolio/index.html:321`（链接）+ `:323`（显示） |
+| GitHub | `@kimi-god` | 同区块的 `contact-list` 第 1 项 |
+| 所在地 | 广东 · 中国 | 同区块的 `contact-list` 第 3 项 |
+
+**改邮箱时两处都要动**：`:321` 的 `href="mailto:..."` 管「点一下跳到哪」，`:323` 的 `<span class="contact-value">` 管「页面上显示什么」。
+只改一处就会出现「显示的是新邮箱，点下去打开的还是旧地址」——这类不一致肉眼看不出来，只能靠改的时候两处一起搜。
+
 ## 结构（语义化标签对应关系）
 
 ```text
