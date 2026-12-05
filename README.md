@@ -20,6 +20,8 @@
 ```text
 week2-training/                    ← 第二周实训仓库（本目录，独立 git 仓库）
 ├── README.md                      ← 仓库首页介绍（就是你正在看的这份）
+├── index.html                     ← 仓库落地页 / 站点首页（任务导航 + 页面实拍）
+├── index.css                      ← 落地页样式
 ├── .gitignore                     ← Git 忽略规则
 ├── package.json                   ← 仅放两个快捷命令（本地预览 / 截图），无依赖
 │
