@@ -22,7 +22,8 @@ python -m http.server 5173
 | `index.html` | 页面骨骼：全部使用语义化标签 |
 | `style.css` | 全部样式：外部样式表，一条 `<style>` 都没有 |
 | `assets/avatar.svg` | 头像图标（手写 SVG，无位图依赖） |
-| `assets/proj-*.svg` | 四个项目卡片的缩略图（手写 SVG） |
+| `assets/proj-*.svg` | 前四个项目卡片的缩略图（手写 SVG） |
+| `assets/proj-responsive.svg` | 第五张通栏卡（05 响应式骨架）的缩略图（手写 SVG） |
 
 ## 结构（语义化标签对应关系）
 
@@ -39,7 +40,7 @@ python -m http.server 5173
 │   │   └── 一句话介绍 + 两个按钮 + 三个指标
 │   ├── <section id="about">     关于我（<article> 正文 + <aside> 速览 <dl>）
 │   ├── <section id="skills">    技能（<ul> + 进度条）
-│   ├── <section id="projects">  项目展示区（4 个 <article>）
+│   ├── <section id="projects">  项目展示区（5 个 <article>，最后一张通栏）
 │   ├── <section id="journey">   学习路径（<ol> 有序列表 = 时间线）
 │   └── <section id="contact">   联系（<ul> + 链接）
 └── <footer class="site-footer">
@@ -62,6 +63,7 @@ python -m http.server 5173
 | 首屏两栏 | 自适应折行 | `display: flex; flex-wrap: wrap; gap: 32px`，两栏各 `flex: 1 1 320px / 1 1 420px` |
 | 技能宫格 | 自动换行等分 | `.skills-list { display: flex; flex-wrap: wrap; gap: 18px }` + `.skill { flex: 1 1 300px }` |
 | 项目区 | 两列卡片 | `.project { flex: 1 1 calc(50% - 12px) }` |
+| 项目区第五张 | 通栏「下一站」卡 | `.project-wide { flex: 1 1 100%; flex-direction: row }`，900px 以下改回 `column`，缩略图恢复 `aspect-ratio: 720 / 420` |
 | 卡片内部 | 纵向撑满 | `.project { flex-direction: column }` + `.project-body { flex: 1 }`，让「打开页面」按钮永远贴底 |
 | 联系区 | 文案 + 联系方式两栏 | `.contact-card { justify-content: space-between }` |
 | 页脚 | 左文右链接 | `.footer-nav { margin-left: auto }` |

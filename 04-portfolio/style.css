@@ -672,6 +672,24 @@ code {
   text-underline-offset: 4px;
 }
 
+/* 奇数张时的最后一张：通栏「下一站」卡（05 响应式骨架） */
+.project-wide {
+  flex: 1 1 100%;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.project-wide .project-thumb {
+  flex: 0 0 44%;
+  aspect-ratio: auto;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+
+.project-wide .project-body {
+  justify-content: center;
+}
+
 /* ---------- 9. 学习路径 ---------- */
 .timeline {
   display: flex;
@@ -869,6 +887,18 @@ code {
 
   .project {
     flex: 1 1 100%;
+  }
+
+  /* 通栏「下一站」卡在小屏改回上下结构 */
+  .project-wide {
+    flex-direction: column;
+  }
+
+  .project-wide .project-thumb {
+    flex: none;
+    aspect-ratio: 720 / 420;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .contact-card {

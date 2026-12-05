@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务 5 · 媒体查询 + Grid | 开发者工作室实训</title>
+  <meta name="description" content="第三周预置骨架：媒体查询断点、12 列栅格与卡片位已经搭好，正文与示例待填。">
+  <!-- 外部样式表：和 04-portfolio 保持一致，页面里没有任何内联样式表 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ========== 导航 ========== -->
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="../">
+        <span class="brand-mark">05</span>
+        <span class="brand-text">响应式</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="#queries">媒体查询</a></li>
+        <li><a href="#grid">Grid 栅格</a></li>
+        <li><a href="#todo">待填清单</a></li>
+        <li><a class="nav-cta" href="../04-portfolio/index.html">上一页 · 作品集</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== 首屏 ========== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">任务 05 · 第三周预置骨架</p>
+          <h1 class="hero-title" id="hero-title">媒体查询 + <em>Grid</em></h1>
+          <p class="hero-lead">
+            这一页目前只有骨架：断点、栅格、卡片位都搭好了，正文和示例留给你自己填。
+          </p>
+          <p class="hero-note">
+            布局用 <code>display: grid</code>，和 04 作品集的 Flex 刻意分工。
+          </p>
+        </div>
+
+        <aside class="hero-panel" aria-label="当前断点自检">
+          <p class="panel-title">当前断点</p>
+          <ul class="bp-list">
+            <li class="bp bp-wide">≥ 1024px · 桌面</li>
+            <li class="bp bp-mid">768–1023px · 平板</li>
+            <li class="bp bp-narrow">&lt; 768px · 手机</li>
+          </ul>
+          <p class="panel-hint">
+            三行只会亮一行，缩放窗口就能看到切换——靠 <code>@media</code>，没有 JavaScript。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 01 媒体查询 ========== -->
+    <section class="section" id="queries" aria-labelledby="queries-title">
+      <div class="section-head">
+        <p class="section-index">01</p>
+        <h2 class="section-title" id="queries-title">媒体查询</h2>
+        <p class="section-sub">先定断点，再写断点里的样式；顺序反了就会到处打补丁。</p>
+      </div>
+
+      <div class="query-grid">
+        <article class="query-card">
+          <p class="query-range">≥ 1024px</p>
+          <h3 class="query-name">桌面</h3>
+          <p class="todo">待填：宽屏要不要三栏、内容区最大宽度定多少。</p>
+          <pre class="code"><code>@media (min-width: 1024px) {
+  /* 待填 */
+}</code></pre>
+        </article>
+
+        <article class="query-card">
+          <p class="query-range">768 – 1023px</p>
+          <h3 class="query-name">平板</h3>
+          <p class="todo">待填：导航要不要收成两行、卡片几列。</p>
+          <pre class="code"><code>@media (min-width: 768px)
+  and (max-width: 1023px) {
+  /* 待填 */
+}</code></pre>
+        </article>
+
+        <article class="query-card">
+          <p class="query-range">&lt; 768px</p>
+          <h3 class="query-name">手机</h3>
+          <p class="todo">待填：单列之后字号、留白、按钮尺寸怎么收。</p>
+          <pre class="code"><code>@media (max-width: 767px) {
+  /* 待填 */
+}</code></pre>
+        </article>
+      </div>
+
+      <p class="tip">
+        断点要么只用 <code>min-width</code>，要么只用 <code>max-width</code>；混着写很容易让两个区间重叠。
+      </p>
+    </section>
+
+    <!-- ========== 02 Grid 栅格 ========== -->
+    <section class="section" id="grid" aria-labelledby="grid-title">
+      <div class="section-head">
+        <p class="section-index">02</p>
+        <h2 class="section-title" id="grid-title">Grid 栅格</h2>
+        <p class="section-sub">12 列的尺子摆在上面，卡片位在下面自动排。</p>
+      </div>
+
+      <ol class="grid-ruler" aria-label="12 列栅格标尺">
+        <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li>
+        <li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li>
+      </ol>
+
+      <div class="slot-grid">
+        <article class="slot">
+          <span class="slot-no">01</span>
+          <p class="slot-title">卡片标题待填</p>
+          <p class="slot-desc">配图、说明、标签位都在，等正文。</p>
+        </article>
+        <article class="slot">
+          <span class="slot-no">02</span>
+          <p class="slot-title">卡片标题待填</p>
+          <p class="slot-desc">窄屏会自动并成一列。</p>
+        </article>
+        <article class="slot">
+          <span class="slot-no">03</span>
+          <p class="slot-title">卡片标题待填</p>
+          <p class="slot-desc">占位块用虚线框，一眼能看出没填。</p>
+        </article>
+        <article class="slot">
+          <span class="slot-no">04</span>
+          <p class="slot-title">卡片标题待填</p>
+          <p class="slot-desc">宽度由 <code>minmax()</code> 决定。</p>
+        </article>
+        <article class="slot">
+          <span class="slot-no">05</span>
+          <p class="slot-title">卡片标题待填</p>
+          <p class="slot-desc">列数随容器变，不写死断点。</p>
+        </article>
+        <article class="slot">
+          <span class="slot-no">06</span>
+          <p class="slot-title">卡片标题待填</p>
+          <p class="slot-desc">多出来的卡片自动换到下一行。</p>
+        </article>
+      </div>
+
+      <p class="tip">
+        卡片位是空的，但列宽、间距、换行已经按
+        <code>repeat(auto-fill, minmax(240px, 1fr))</code> 算好了。
+      </p>
+    </section>
+
+    <!-- ========== 03 待填清单 ========== -->
+    <section class="section" id="todo" aria-labelledby="todo-title">
+      <div class="section-head">
+        <p class="section-index">03</p>
+        <h2 class="section-title" id="todo-title">待填清单</h2>
+        <p class="section-sub">勾完这些，这一页才算真的做完。</p>
+      </div>
+
+      <ul class="todo-list">
+        <li><span class="todo-box" aria-hidden="true"></span>三套断点里补真实规则：字号、栏数、留白</li>
+        <li><span class="todo-box" aria-hidden="true"></span>栅格区换成真内容：至少 3 个能点开的示例</li>
+        <li><span class="todo-box" aria-hidden="true"></span>390px 宽下自查：没有横向滚动条、文字不被裁</li>
+        <li><span class="todo-box" aria-hidden="true"></span>用 DevTools 的设备模式逐个断点截图留档</li>
+        <li><span class="todo-box" aria-hidden="true"></span>README 的「断点表」和「检查清单」补成实数</li>
+      </ul>
+
+      <p class="tip">
+        方框是纯 CSS 画的，不是图片；勾选交互留给后面的 JavaScript 任务。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-main">唐泽鹏 · 实训仓库 05</p>
+    <p class="footer-sub">骨架阶段 · 正文待填 · 无框架 · 无 JavaScript</p>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="#top">回到顶部</a>
+      <a href="../04-portfolio/index.html">上一页 · 作品集</a>
+      <a href="../README.md">仓库首页</a>
+    </nav>
+  </footer>
+</body>
+</html>

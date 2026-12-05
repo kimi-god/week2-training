@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="媒体查询断点与 12 列栅格示意图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1b29"/><stop offset="100%" stop-color="#0a121d"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" rx="20" fill="url(#bg)"/>
+
+  <!-- 顶部标题条 -->
+  <rect x="44" y="36" width="150" height="12" rx="6" fill="#6fb4ff"/>
+  <rect x="44" y="60" width="250" height="8" rx="4" fill="#24384f"/>
+
+  <!-- 12 列栅格参考线 -->
+  <g fill="#122238">
+    <rect x="44"  y="106" width="32" height="246" rx="4"/>
+    <rect x="82"  y="106" width="32" height="246" rx="4"/>
+    <rect x="120" y="106" width="32" height="246" rx="4"/>
+    <rect x="158" y="106" width="32" height="246" rx="4"/>
+    <rect x="196" y="106" width="32" height="246" rx="4"/>
+    <rect x="234" y="106" width="32" height="246" rx="4"/>
+    <rect x="272" y="106" width="32" height="246" rx="4"/>
+    <rect x="310" y="106" width="32" height="246" rx="4"/>
+    <rect x="348" y="106" width="32" height="246" rx="4"/>
+    <rect x="386" y="106" width="32" height="246" rx="4"/>
+    <rect x="424" y="106" width="32" height="246" rx="4"/>
+    <rect x="462" y="106" width="32" height="246" rx="4"/>
+  </g>
+
+  <!-- 宽屏：上三栏、下两栏 -->
+  <g fill="#16243a" stroke="#2a4468" stroke-width="2">
+    <rect x="44"  y="118" width="146" height="96"  rx="10"/>
+    <rect x="196" y="118" width="146" height="96"  rx="10"/>
+    <rect x="348" y="118" width="146" height="96"  rx="10"/>
+    <rect x="44"  y="228" width="222" height="100" rx="10"/>
+    <rect x="272" y="228" width="222" height="100" rx="10"/>
+  </g>
+
+  <!-- 卡片内的文字条 -->
+  <g fill="#2f4f7a">
+    <rect x="60"  y="138" width="72" height="8" rx="4"/>
+    <rect x="212" y="138" width="72" height="8" rx="4"/>
+    <rect x="364" y="138" width="72" height="8" rx="4"/>
+    <rect x="60"  y="248" width="98" height="8" rx="4"/>
+    <rect x="288" y="248" width="98" height="8" rx="4"/>
+  </g>
+  <g fill="#24384f">
+    <rect x="60"  y="158" width="106" height="6" rx="3"/>
+    <rect x="60"  y="172" width="80"  height="6" rx="3"/>
+    <rect x="212" y="158" width="106" height="6" rx="3"/>
+    <rect x="212" y="172" width="80"  height="6" rx="3"/>
+    <rect x="364" y="158" width="106" height="6" rx="3"/>
+    <rect x="364" y="172" width="80"  height="6" rx="3"/>
+    <rect x="60"  y="268" width="140" height="6" rx="3"/>
+    <rect x="288" y="268" width="140" height="6" rx="3"/>
+  </g>
+  <rect x="364" y="190" width="44" height="6" rx="3" fill="#2fe0c6" opacity=".85"/>
+
+  <!-- 断点箭头：宽屏 → 手机 -->
+  <g stroke="#2fe0c6" stroke-width="2" fill="none">
+    <path d="M508 210h44" stroke-dasharray="6 6"/>
+    <path d="M544 203l10 7-10 7" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 手机：单列 -->
+  <rect x="566" y="96" width="84" height="216" rx="16" fill="#0f1b29" stroke="#2f4f7a" stroke-width="3"/>
+  <rect x="596" y="106" width="24" height="4" rx="2" fill="#24384f"/>
+  <g fill="#16243a">
+    <rect x="578" y="126" width="60" height="36" rx="7"/>
+    <rect x="578" y="170" width="60" height="36" rx="7"/>
+    <rect x="578" y="214" width="60" height="36" rx="7"/>
+    <rect x="578" y="258" width="60" height="36" rx="7"/>
+  </g>
+  <rect x="596" y="300" width="24" height="3" rx="1.5" fill="#24384f"/>
+</svg>
